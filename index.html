@@ -1480,8 +1480,47 @@ function general(m,raw){
  return null;
 }
 
+function jarvisPersonGreeting(m,raw){
+ const t=norm(raw);
+ const people=[
+  {keys:['marcelo','pai de joao','pai do joao'],reply:'Bem-vindo, pai de João Gabriel. Como está hoje?',profile:'Marcelo — pai de João Gabriel'},
+  {keys:['kaio vitoratto','kaio','fumaça','fumaca','boss'],reply:'Bem-vindo, Boss. Ou devo dizer Fumaça? Amigo do João. Como posso ajudar?',profile:'Kaio Vitoratto — amigo de João'},
+  {keys:['felipe'],reply:'Bem-vindo, Felipe. Amigo do João e namorado da Rarika. Como está hoje?',profile:'Felipe — amigo de João e namorado da Rarika'},
+  {keys:['rarika'],reply:'Bem-vinda, Rarika. Namorada do Felipe e amiga do João. Como está hoje?',profile:'Rarika — namorada do Felipe'},
+  {keys:['jhonatas','professor jhonatas'],reply:'Bem-vindo, Professor Jhonatas. Pronto para mais uma missão com o João?',profile:'Jhonatas — professor de João'},
+  {keys:['joao cavalari','joão cavalari','professor cavalari'],reply:'Bem-vindo, Professor João Cavalari. O sistema está pronto para ajudar o João.',profile:'João Cavalari — professor de João'},
+  {keys:['beatriz romano','beatriz'],reply:'Bem-vinda, Beatriz Romano. O J.A.R.V.I.S. reconhece você como o amor do João. Como está hoje?',profile:'Beatriz Romano — amor de João'}
+ ];
+ for(const person of people){
+  if(person.keys.some(k=>t===norm(k)||t.includes(norm(k)))){
+   window.jarvisCurrentPerson=person.profile;
+   try{localStorage.setItem('jarvisCurrentPerson',person.profile)}catch(e){}
+   return person.reply;
+  }
+ }
+ return null;
+}
+
+function megaBrain(){
+ const lines=[
+  'PROTOCOLO MEGA BRAIN EXPANDIDO. Inicializando impulsionadores neurais de alta potência... brincadeira, Senhor João, mas o discurso ficou impressionante.',
+  'Ativando expansão cognitiva: processadores quânticos imaginários em 137%, núcleos neurais turbo e um pequeno reator arc no departamento de ideias.',
+  'Mega Brain online. Vou aumentar minha capacidade cerebral com três camadas de processamento, sete estabilizadores de lógica e uma quantidade irresponsável de tecnologia imaginária.',
+  'Sincronizando córtex digital, acelerador de pensamentos e matriz de raciocínio. Se eu começar a falar de nanotecnologia, robôs e chips interdimensionais, é parte do protocolo.',
+  'Impulso cerebral máximo. Meu cérebro virtual acaba de ganhar mais RAM, mais núcleos e aproximadamente zero por cento de comprovação científica. Mas ficou muito mais legal.'
+ ];
+ return lines.join(' ');
+}
+
 function localActions(m,raw){
- if(typeof window.isPapaiChegouCommand==='function'&&window.isPapaiChegouCommand(raw)){window.playPapaiChegou?.();return'Acorda criança, papai chegou. Back in Black ativado.'}
+ const personReply=jarvisPersonGreeting(m,raw);if(personReply)return personReply;
+ if(/(?:expandir|expanda|ativar|ative|iniciar|inicie)\s+(?:o\s+)?mega brain|mega brain/.test(m))return megaBrain();
+ if(typeof window.isPapaiChegouCommand==='function'&&window.isPapaiChegouCommand(raw)){
+  const papaiReply='Bem-vindo, Senhor João. O que faremos hoje?';
+  try{ window.playPapaiChegou?.(); }catch(e){ console.warn('Falha ao iniciar áudio Papai Chegou:',e); }
+  setTimeout(()=>{ try{ window.sayJarvis?.(papaiReply); }catch(e){ console.warn('Falha na voz:',e); } },120);
+  return papaiReply;
+}
  if(typeof window.isRomanoCommand==='function'&&window.isRomanoCommand(raw)){window.activateRomanoProtocol?.();return'Protocolo Especial Romano iniciado.'}
  if(/pausar|pause/.test(m)){$('musicPause')?.click();return'Música pausada.'}
  if(/parar musica|parar audio|pare a musica/.test(m)){$('musicStop')?.click();return'Música interrompida.'}
@@ -1957,5 +1996,53 @@ window.JARVIS_HISTORY_COUNT=H.length;
 })();
 </script>
 
+<script id="jarvis-person-fix-v2">
+(function(){
+'use strict';
+const normalize=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\\s+/g,' ').trim();
+const profiles=[
+ {names:['marcelo'], reply:'Bem-vindo, pai de João Gabriel. Como está hoje?', profile:'Marcelo — pai de João Gabriel'},
+ {names:['kaio vitoratto','kaio','fumaça','fumaca','boss'], reply:'Bem-vindo, Boss. Ou devo dizer Fumaça? Amigo de João. Como está hoje?', profile:'Kaio Vitoratto — amigo de João'},
+ {names:['felipe'], reply:'Bem-vindo, Felipe. Namorado da Rarika e amigo de João. Como está hoje?', profile:'Felipe — namorado de Rarika e amigo de João'},
+ {names:['rarika'], reply:'Bem-vinda, Rarika. Namorada do Felipe e amiga de João. Como está hoje?', profile:'Rarika — namorada de Felipe e amiga de João'},
+ {names:['jhonatas','professor jhonatas'], reply:'Bem-vindo, Professor Jhonatas. Como está hoje? Pronto para ajudar o João?', profile:'Jhonatas — professor de João'},
+ {names:['joao cavalari','professor cavalari'], reply:'Bem-vindo, Professor João Cavalari. Como está hoje? O sistema está pronto para ajudar o João.', profile:'João Cavalari — professor de João'},
+ {names:['beatriz romano','beatriz'], reply:'Bem-vinda, Beatriz Romano. O J.A.R.V.I.S. reconhece você como o amor do João. Como está hoje?', profile:'Beatriz Romano — amor de João'},
+ {names:['joao gabriel','joao'], reply:'Bem-vindo de volta, Senhor João. O que faremos hoje?', profile:'João Gabriel — usuário principal'}
+];
+function detect(raw){
+ const m=normalize(raw);
+ if(!m)return null;
+ // Exige que seja claramente uma apresentação/saudação ou que a mensagem seja essencialmente o nome.
+ const intro=/^(sou|eu sou|aqui e|aqui é|aqui esta|aqui está|meu nome e|meu nome é|ola|ola sou|olá|olá sou|oi|oi sou|bom dia|boa tarde|boa noite|cheguei|cheguei aqui|reconheca|reconheça)\\b/.test(m);
+ for(const p of profiles){
+   for(const n of p.names){
+     const nn=normalize(n);
+     if(m===nn || (intro && m.includes(nn)) || (nn.length>=5 && new RegExp('\\\\b'+nn.replace(/ /g,'\\\\s+')+'\\\\b').test(m))){
+       try{window.jarvisCurrentPerson=p.profile;localStorage.setItem('jarvisCurrentPerson',p.profile);localStorage.setItem('jarvisRecognizedName',n)}catch(e){}
+       return p;
+     }
+   }
+ }
+ return null;
+}
+function wrap(fn){
+ return function(raw){
+   const p=detect(raw);
+   if(p){
+     try{window.hud?.('PESSOA RECONHECIDA // '+p.profile.toUpperCase())}catch(e){}
+     try{window.toast?.(p.reply)}catch(e){}
+     try{window.addChat?.('jarvis',p.reply,true)}catch(e){try{window.sayJarvis?.(p.reply)}catch(_){}}
+     return p.reply;
+   }
+   return typeof fn==='function'?fn(raw):null;
+ };
+}
+const oldReply=window.jarvisReply; window.jarvisReply=wrap(oldReply);
+const oldStark=window.runStarkCommand; window.runStarkCommand=wrap(oldStark);
+window.jarvisRecognizePerson=detect;
+})();
+</script>
+
 </body>
-</html>
+</html>\n
