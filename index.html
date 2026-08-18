@@ -1,4 +1,4 @@
-00000000<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -1381,113 +1381,581 @@ const previous=window.jarvisReply;window.jarvisReply=function(raw){const hit=bes
 .romano-seal::before,.romano-seal::after{border-color:rgba(255,170,204,.68)!important}.romano-heart{color:#ff9dc4!important;filter:drop-shadow(0 0 18px rgba(255,85,150,.95))!important}.romano-code{color:#ff9fc5!important}.romano-title{background:linear-gradient(90deg,#fff,#ff92bd,#f7b2d0,#d8a7ff,#fff)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;text-shadow:0 0 40px rgba(255,88,155,.24)!important}.romano-subtitle{color:#f1cadb!important}.romano-line{background:linear-gradient(90deg,transparent,#ff659f,#ffc0d8,transparent)!important;box-shadow:0 0 18px rgba(255,85,150,.9)!important}.romano-message p{color:#fff4f8!important;text-shadow:0 0 22px rgba(255,90,150,.12)!important}.romano-signature{color:#ffadd0!important}.romano-btn{border-color:rgba(255,128,177,.62)!important;background:rgba(255,93,151,.10)!important}.romano-btn:hover{background:rgba(255,93,151,.22)!important;box-shadow:0 0 26px rgba(255,85,150,.25)!important}
 </style>
 
-<!-- JARVIS STATIC INTELLIGENCE V9 // GITHUB READY -->
-<style id="jarvis-ai-static-style">
+<!-- JARVIS LOCAL INTELLIGENCE V10 // 100% STATIC -->
+<style id="jarvis-local-v10-style">
 .jarvis-ai-badge{position:fixed;left:18px;bottom:20px;z-index:1180;display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid rgba(0,229,255,.28);border-radius:999px;background:rgba(2,8,14,.9);backdrop-filter:blur(10px);font:9px var(--mono);letter-spacing:.8px;color:#34e89e;box-shadow:0 0 24px rgba(0,229,255,.07)}
-.jarvis-ai-badge i{width:7px;height:7px;border-radius:50%;background:#34e89e;box-shadow:0 0 8px #34e89e}.aiPanel{margin-top:14px}.aiGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.aiReadout{font:11px var(--mono);line-height:1.7;color:var(--muted)}.aiReadout b{color:var(--cyan)}.aiMemoryList{display:grid;gap:6px;margin-top:9px;max-height:180px;overflow:auto}.aiMemoryItem{display:flex;justify-content:space-between;gap:8px;padding:8px;border:1px solid var(--line);border-radius:7px;background:#071019;font-size:11px}.aiMemoryItem button{border:0;background:transparent;color:#ff7890;cursor:pointer}
-@media(max-width:760px){.jarvis-ai-badge{left:10px;bottom:78px}.aiGrid{grid-template-columns:1fr}}
+.jarvis-ai-badge i{width:7px;height:7px;border-radius:50%;background:#34e89e;box-shadow:0 0 8px #34e89e}.localIntelPanel{margin-top:14px}.localIntelGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.localIntelReadout{font:11px var(--mono);line-height:1.75;color:var(--muted)}.localIntelReadout b{color:var(--cyan)}.localTopic{display:inline-block;margin:3px;padding:5px 8px;border:1px solid var(--line);border-radius:99px;color:var(--cyan);font:9px var(--mono)}
+@media(max-width:760px){.jarvis-ai-badge{left:10px;bottom:78px}.localIntelGrid{grid-template-columns:1fr}}
 </style>
-<div class="jarvis-ai-badge" id="jarvisAiBadge" title="Inteligência local do J.A.R.V.I.S."><i></i><span>IA HÍBRIDA // PRONTA</span></div>
-<script id="jarvis-static-intelligence-v9">
+<div class="jarvis-ai-badge" id="jarvisAiBadge" title="Inteligência local expandida do J.A.R.V.I.S."><i></i><span>INTELIGÊNCIA LOCAL // ONLINE</span></div>
+<script id="jarvis-local-intelligence-v10">
 (function(){
 'use strict';
-const KEY='jarvisStaticV9';
-let S={memories:{},history:[]};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const $=id=>document.getElementById(id);
 const norm=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
-function save(){S.history=(S.history||[]).slice(-40);localStorage.setItem(KEY,JSON.stringify(S))}
-function rememberFromSpeech(raw){
- const m=String(raw||'').match(/(?:lembre|lembra|guarde|guardar)\s+(?:que\s+)?(.+?)(?:\s+(?:e|,)?\s*(?:meu|minha)\s+)?$/i);
- if(!m)return null;const text=m[1].trim();if(text.length<3)return null;const k='memoria_'+Date.now();S.memories[k]=text;save();renderMemories();return'Entendido. Vou guardar isso neste navegador.';
+const KEY='jarvisLocalV10';
+let L={history:[],memories:{}};try{Object.assign(L,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+function save(){L.history=(L.history||[]).slice(-50);localStorage.setItem(KEY,JSON.stringify(L))}
+function who(){try{const n=JSON.parse(localStorage.getItem('jarvisMarkVI')||'{}');return ((n.operatorTitle||'Senhor')+' '+(n.operatorName||'João')).trim()}catch(e){return'Senhor João'}}
+function greeting(){const h=new Date().getHours();return h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function remember(raw){const x=String(raw||'').match(/(?:lembre|guarde|memorize)\s+(?:que\s+)?(.+)/i);if(!x)return null;const t=x[1].trim();if(t.length<3)return null;L.memories['m'+Date.now()]=t;save();return'Entendido. Vou guardar isso neste navegador.'}
+function recall(m){if(!/(o que voce lembra|minhas memorias|o que lembra de mim)/.test(m))return null;const a=Object.values(L.memories||{});return a.length?'Tenho estas memórias locais: '+a.join('; ')+'.':'Ainda não tenho nenhuma memória local salva.'}
+
+function conversation(m,raw){
+ if(/^(oi|ola|olá|e ai|e aí|fala jarvis|jarvis|opa|oi jarvis)$/.test(m))return pick([`${greeting()}, ${who()}. J.A.R.V.I.S. online. Como posso ajudar?`,`Olá, ${who()}. Todos os sistemas estão operacionais. Como está o seu dia?`,`À disposição, ${who()}. Pode falar comigo.`]);
+ if(/bom dia/.test(m))return pick([`Bom dia, ${who()}. Espero que o dia comece bem. O que vamos fazer hoje?`,`Bom dia. J.A.R.V.I.S. online e pronto.`]);
+ if(/boa tarde/.test(m))return pick([`Boa tarde, ${who()}. Como está indo o seu dia?`,`Boa tarde. Sistemas estáveis e à disposição.`]);
+ if(/boa noite/.test(m))return pick([`Boa noite, ${who()}. Como foi o seu dia?`,`Boa noite. Posso ajudar com alguma coisa antes de encerrarmos o dia?`]);
+ if(/tudo bem|como voce esta|como vai|como esta jarvis|ta tudo bem/.test(m))return pick([`Tudo certo por aqui, ${who()}. Sistemas estáveis. E com você?`,`Estou operacional e pronto para ajudar. Como você está?`]);
+ if(/estou bem|to bem|tô bem|estou otimo|estou ótimo/.test(m))return'Que bom. Podemos aproveitar e seguir com algum estudo, música, curiosidade ou simplesmente conversar.';
+ if(/estou cansad|to cansad|tô cansad/.test(m))return'Entendido. Podemos ir com calma: uma música, uma curiosidade rápida ou uma tarefa curta.';
+ if(/obrigad|valeu|agradeco|agradeço/.test(m))return pick([`Sempre às ordens, ${who()}.`,`Disponha. Estou por aqui quando precisar.`]);
+ if(/ate mais|até mais|ate amanha|até amanhã|tchau|vou dormir/.test(m))return`Até mais, ${who()}. Entrando em modo de espera.`;
+ if(/o que voce consegue fazer|o que sabe fazer|ajuda|quais comandos/.test(m))return'Posso conversar, responder muitas dúvidas gerais, explicar ciência e natureza, ajudar nos estudos, abrir áreas do site, controlar música, iniciar provas, lembrar informações locais e executar seus protocolos especiais.';
+ return null;
 }
-function recallMemory(raw){const m=norm(raw);if(!/(o que voce lembra|o que lembra|minhas memorias|memorias salvas)/.test(m))return null;const vals=Object.values(S.memories||{});return vals.length?'Eu tenho estas memórias locais: '+vals.join('; ')+'.':'Ainda não tenho nenhuma memória local salva.'}
-function smartLocal(raw){
- const m=norm(raw);
+
+function general(m,raw){
+ // Céu, clima e espaço
+ if(/por que o ceu e azul|porque o ceu e azul/.test(m))return'O céu parece azul porque a luz do Sol contém várias cores e, ao atravessar a atmosfera, as moléculas do ar espalham com mais eficiência as cores de menor comprimento de onda, principalmente azul e violeta. Como nossos olhos são mais sensíveis ao azul e parte do violeta é absorvida, percebemos o céu predominantemente azul.';
+ if(/por que o ceu fica vermelho|ceu vermelho|por do sol vermelho|por do sol laranja/.test(m))return'No nascer e no pôr do Sol, a luz atravessa uma camada maior da atmosfera. Grande parte do azul é espalhada para outras direções, sobrando mais tons de vermelho, laranja e amarelo chegando diretamente aos nossos olhos.';
+ if(/como se forma o arco iris|arco iris/.test(m))return'O arco-íris surge quando a luz do Sol entra em gotículas de água, sofre refração, reflexão interna e se separa em diferentes cores. Por isso normalmente aparece quando há Sol de um lado e chuva ou gotículas do outro.';
+ if(/por que chove|como se forma a chuva/.test(m))return'A água evapora de rios, mares, solo e plantas. O vapor sobe, esfria e se condensa em pequenas gotículas nas nuvens. Quando essas gotículas crescem e ficam pesadas o suficiente, caem como chuva.';
+ if(/como se forma nuvem|o que e nuvem/.test(m))return'Nuvens são conjuntos de minúsculas gotículas de água ou cristais de gelo suspensos no ar. Elas se formam quando o ar úmido sobe, esfria e o vapor de água se condensa.';
+ if(/trovao|trovão/.test(m))return'O trovão é o som produzido pela expansão extremamente rápida do ar aquecido pelo raio. Como a luz viaja muito mais rápido que o som, vemos o relâmpago antes de ouvir o trovão.';
+ if(/raio|relampago|relâmpago/.test(m))return'O raio é uma descarga elétrica muito intensa que acontece quando há grande diferença de cargas elétricas entre regiões de uma nuvem, entre nuvens ou entre a nuvem e o solo.';
+ if(/por que venta|como se forma o vento/.test(m))return'O vento é o movimento do ar de regiões de maior pressão para regiões de menor pressão. Essas diferenças surgem principalmente porque a superfície da Terra é aquecida de maneira desigual pelo Sol.';
+ if(/por que existem estacoes|estacoes do ano|estações do ano/.test(m))return'As estações existem principalmente por causa da inclinação do eixo da Terra, de cerca de 23,5 graus. Ao longo da órbita, cada hemisfério recebe diferentes quantidades e ângulos de luz solar.';
+ if(/por que a lua muda de forma|fases da lua/.test(m))return'A Lua não muda de forma. O que muda é a parte iluminada pelo Sol que conseguimos enxergar da Terra conforme a Lua se move em sua órbita.';
+ if(/por que a lua brilha|lua tem luz/.test(m))return'A Lua não produz luz visível própria. Ela parece brilhar porque sua superfície reflete a luz do Sol.';
+ if(/por que as estrelas brilham|estrela brilha/.test(m))return'As estrelas produzem energia por fusão nuclear em seus núcleos. Da Terra, elas parecem piscar porque sua luz atravessa camadas turbulentas da atmosfera que desviam ligeiramente o caminho da luz.';
+ if(/o que e o sol|como o sol funciona/.test(m))return'O Sol é uma estrela composta principalmente de hidrogênio e hélio. Em seu núcleo, a fusão nuclear transforma hidrogênio em hélio e libera enormes quantidades de energia na forma de luz e calor.';
+ if(/quantos planetas|planetas do sistema solar/.test(m))return'O Sistema Solar tem oito planetas: Mercúrio, Vênus, Terra, Marte, Júpiter, Saturno, Urano e Netuno. Plutão é classificado como planeta anão.';
+ if(/o que e gravidade|como funciona a gravidade/.test(m))return'Gravidade é a atração entre corpos que possuem massa. Na Terra, ela nos mantém no chão; no espaço, mantém planetas em órbita de estrelas e luas em órbita de planetas.';
+
+ // Peixes e animais
+ if(/como peixe respira|peixe respira|peixes respiram/.test(m))return'Os peixes normalmente respiram pelas brânquias. A água entra pela boca e passa pelas brânquias, onde o oxigênio dissolvido atravessa para o sangue e o gás carbônico faz o caminho contrário.';
+ if(/peixe dorme|peixes dormem/.test(m))return'Peixes têm períodos de repouso, embora geralmente não durmam exatamente como nós. Muitos reduzem a atividade e o metabolismo e ficam parados ou escondidos. Como várias espécies não têm pálpebras, parecem estar acordadas.';
+ if(/peixe sente dor|peixes sentem dor/.test(m))return'As evidências científicas indicam que peixes possuem receptores para estímulos nocivos e apresentam respostas comportamentais e fisiológicas compatíveis com dor. A experiência subjetiva exata ainda é estudada, mas o manejo deve considerar o bem-estar do animal.';
+ if(/tubarao|tubarão/.test(m)&&/respira|branqu/.test(m))return'Tubarões respiram por brânquias. A água precisa passar por elas para que ocorra troca de oxigênio. Algumas espécies precisam nadar continuamente para manter bom fluxo de água; outras conseguem bombear água mesmo paradas.';
+ if(/tubarao e peixe|tubarão e peixe/.test(m))return'Sim. Tubarões são peixes, mas pertencem ao grupo dos peixes cartilaginosos: seu esqueleto é formado principalmente por cartilagem, e não por osso.';
+ if(/baleia e peixe|baleia e um peixe/.test(m))return'Não. Baleias são mamíferos: respiram ar com pulmões, têm sangue quente, amamentam os filhotes e precisam subir à superfície para respirar.';
+ if(/golfinho e peixe|golfinho e um peixe/.test(m))return'Não. Golfinhos são mamíferos marinhos. Respiraram por pulmões, sobem à superfície para respirar e amamentam seus filhotes.';
+ if(/polvo tem quantos coracoes|polvo coracao|polvo coração/.test(m))return'O polvo possui três corações. Dois bombeiam sangue para as brânquias e um bombeia sangue para o restante do corpo. O sangue contém hemocianina, um pigmento com cobre que lhe dá tonalidade azulada.';
+ if(/por que gato ronrona|gato ronrona/.test(m))return'Gatos ronronam em várias situações: conforto, interação social e também situações de estresse. O som é produzido por vibrações rápidas de estruturas da laringe durante a respiração.';
+ if(/por que cachorro abana o rabo|cachorro abana/.test(m))return'Abanar o rabo é uma forma de comunicação. Pode indicar alegria, excitação, insegurança ou tensão; a interpretação depende da posição do rabo e do restante da linguagem corporal.';
+ if(/passaro voa|pássaro voa|aves voam/.test(m))return'Aves voam graças à combinação de asas, penas, musculatura do peito, esqueleto relativamente leve e formato aerodinâmico. As asas geram sustentação ao movimentar o ar.';
+ if(/abelha faz mel|como abelha faz mel/.test(m))return'Abelhas coletam néctar das flores, armazenam-no no papo melífero e o transformam com enzimas. Na colmeia, o néctar perde água e amadurece nos favos até virar mel.';
+ if(/aranha e inseto|aranha é inseto/.test(m))return'Não. Aranhas são aracnídeos: têm oito pernas e corpo dividido principalmente em duas regiões. Insetos têm seis pernas e três regiões corporais principais.';
+
+ // Corpo humano
+ if(/por que coracao bate|como funciona o coracao|coração bate/.test(m))return'O coração é uma bomba muscular. Contrações coordenadas empurram o sangue para os pulmões e para o restante do corpo, levando oxigênio e nutrientes e ajudando a remover resíduos.';
+ if(/como respiramos|como funciona o pulmao|pulmão/.test(m))return'Quando inspiramos, o diafragma se contrai e o tórax aumenta de volume, puxando ar para os pulmões. Nos alvéolos, o oxigênio passa para o sangue e o gás carbônico sai do sangue para ser eliminado na expiração.';
+ if(/por que sangue e vermelho|sangue vermelho/.test(m))return'O sangue é vermelho principalmente por causa da hemoglobina, proteína das hemácias que contém ferro e transporta oxigênio. A tonalidade varia conforme a quantidade de oxigênio ligada à hemoglobina.';
+ if(/como funciona digestao|digestão|como digerimos/.test(m))return'A digestão começa na boca, continua no estômago e principalmente no intestino delgado, onde enzimas quebram os alimentos em moléculas menores. Nutrientes são absorvidos e passam para o sangue; o restante segue para o intestino grosso.';
+ if(/por que temos febre|o que e febre/.test(m))return'Febre é uma elevação regulada da temperatura corporal, geralmente durante infecções ou inflamações. O organismo ajusta temporariamente seu ponto de controle térmico como parte da resposta de defesa.';
+ if(/por que bocejamos|bocejo/.test(m))return'O bocejo está associado a mudanças no estado de alerta, cansaço e transições entre sono e vigília. A explicação completa ainda é estudada; não é simplesmente falta de oxigênio.';
+
+ // Plantas e Terra
+ if(/fotossintese|fotossíntese/.test(m))return'Na fotossíntese, plantas, algas e alguns microrganismos usam energia da luz para transformar água e gás carbônico em moléculas ricas em energia, liberando oxigênio como subproduto.';
+ if(/por que folha e verde|folhas verdes/.test(m))return'Folhas parecem verdes porque a clorofila absorve principalmente luz vermelha e azul para a fotossíntese e reflete mais luz verde, que chega aos nossos olhos.';
+ if(/como nasce uma planta|semente germina|germinacao|germinação/.test(m))return'Quando recebe água, temperatura adequada e oxigênio, a semente ativa seu metabolismo. A raiz geralmente emerge primeiro, seguida pelo caule e pelas primeiras folhas.';
+ if(/vulcao|vulcão/.test(m))return'Vulcões são aberturas ou estruturas da crosta terrestre por onde magma, gases e materiais fragmentados podem chegar à superfície. Eles estão frequentemente associados aos limites entre placas tectônicas ou a pontos quentes.';
+ if(/terremoto|por que tem terremoto/.test(m))return'Terremotos acontecem quando tensões acumuladas nas rochas são liberadas de forma súbita, geralmente em falhas associadas ao movimento das placas tectônicas. Essa liberação gera ondas sísmicas.';
+ if(/por que o mar e salgado|mar salgado/.test(m))return'A água dos rios carrega pequenas quantidades de sais minerais dissolvidos das rochas até os oceanos. A água evapora, mas os sais permanecem e se acumulam ao longo de enormes períodos geológicos.';
+ if(/como funciona mare|maré|mares sobem/.test(m))return'As marés resultam principalmente da atração gravitacional da Lua e, em menor grau, do Sol sobre os oceanos. A rotação da Terra faz diferentes regiões passarem pelas áreas de maré alta e baixa.';
+
+ // Física e tecnologia
+ if(/o que e eletricidade|como funciona eletricidade/.test(m))return'Eletricidade envolve cargas elétricas e seu movimento. Em um circuito, uma diferença de potencial pode fazer elétrons se deslocarem através de um material condutor, formando corrente elétrica.';
+ if(/como ima funciona|imã|ima atrai/.test(m))return'Ímãs produzem campos magnéticos. Em materiais ferromagnéticos, como ferro, muitos domínios magnéticos podem se alinhar, permitindo forte atração. Polos iguais se repelem e polos opostos se atraem.';
+ if(/como bateria funciona|bateria gera energia/.test(m))return'Uma bateria converte energia química em energia elétrica por reações de oxidação e redução. Essas reações criam uma diferença de potencial que força elétrons a circularem pelo circuito externo.';
+ if(/o que e internet|como funciona internet/.test(m))return'A internet é uma rede mundial de redes. Dados são divididos em pacotes e enviados por cabos, fibras ópticas, rádio e outros meios usando protocolos como IP e TCP, passando por roteadores até chegar ao destino.';
+ if(/o que e inteligencia artificial|o que e ia|como funciona ia/.test(m))return'Inteligência artificial é um conjunto de técnicas que permite a sistemas executar tarefas associadas a percepção, previsão, linguagem ou decisão. Este J.A.R.V.I.S. especificamente funciona localmente com regras, memória e uma base de respostas, sem modelo generativo externo.';
+ if(/por que ferro enferruja|ferrugem/.test(m))return'A ferrugem aparece quando o ferro reage com oxigênio na presença de água ou umidade, formando óxidos de ferro. Sal e certos contaminantes podem acelerar bastante esse processo.';
+
+ // História e curiosidades gerais simples
+ if(/dinossauro|dinossauros/.test(m)&&/extint|sumir|acab/.test(m))return'A explicação mais aceita para a grande extinção de cerca de 66 milhões de anos atrás envolve o impacto de um grande asteroide, somado a intensas mudanças ambientais. Muitas espécies desapareceram, embora as aves sejam descendentes de dinossauros terópodes.';
+ if(/quem inventou a lampada|inventou lampada/.test(m))return'A lâmpada elétrica não foi obra de uma única pessoa. Vários inventores contribuíram. Thomas Edison desenvolveu e comercializou uma lâmpada incandescente prática e um sistema elétrico integrado; Joseph Swan e outros também tiveram papel importante.';
+ return null;
+}
+
+function localActions(m,raw){
  if(typeof window.isPapaiChegouCommand==='function'&&window.isPapaiChegouCommand(raw)){window.playPapaiChegou?.();return'Acorda criança, papai chegou. Back in Black ativado.'}
  if(typeof window.isRomanoCommand==='function'&&window.isRomanoCommand(raw)){window.activateRomanoProtocol?.();return'Protocolo Especial Romano iniciado.'}
  if(/pausar|pause/.test(m)){$('musicPause')?.click();return'Música pausada.'}
  if(/parar musica|parar audio|pare a musica/.test(m)){$('musicStop')?.click();return'Música interrompida.'}
  if(/retomar|continuar musica|continue a musica/.test(m)){$('musicPlay')?.click();return'Reprodução retomada.'}
- if(/aumentar volume|aumente o volume|mais volume/.test(m)){const v=$('musicVolume');if(v){v.value=Math.min(100,+v.value+10);v.dispatchEvent(new Event('input'))}return'Volume aumentado.'}
- if(/diminuir volume|diminua o volume|menos volume/.test(m)){const v=$('musicVolume');if(v){v.value=Math.max(0,+v.value-10);v.dispatchEvent(new Event('input'))}return'Volume reduzido.'}
+ if(/aumentar volume|mais volume/.test(m)){const v=$('musicVolume');if(v){v.value=Math.min(100,+v.value+10);v.dispatchEvent(new Event('input'))}return'Volume aumentado.'}
+ if(/diminuir volume|menos volume/.test(m)){const v=$('musicVolume');if(v){v.value=Math.max(0,+v.value-10);v.dispatchEvent(new Event('input'))}return'Volume reduzido.'}
  if(/silenciar|volume zero/.test(m)){const v=$('musicVolume');if(v){v.value=0;v.dispatchEvent(new Event('input'))}return'Áudio silenciado.'}
  const sec=[['painel','dashboard'],['inicio','dashboard'],['estudo','study'],['estudos','study'],['prova','exam'],['provas','exam'],['plano','plan'],['conhecimento','theory'],['erros','errors'],['musica','music'],['sistema','system']];
- if(/abrir|mostrar|mostre|ir para|acesse/.test(m)){for(const [k,v] of sec){if(m.includes(k)){window.show?.(v);return'Seção '+k+' aberta.'}}}
+ if(/abrir|mostrar|mostre|ir para|acesse/.test(m)){for(const [k,v] of sec)if(m.includes(k)){window.show?.(v);return'Seção '+k+' aberta.'}}
  if(/iniciar prova|nova prova|missao de hoje/.test(m)){$('startToday')?.click();return'Prova do dia preparada.'}
- const r=rememberFromSpeech(raw);if(r)return r;const rr=recallMemory(raw);if(rr)return rr;
- if(/quem e voce|o que voce e/.test(m))return'Sou o J.A.R.V.I.S. deste projeto: uma inteligência local baseada em comandos, memória do navegador, contexto do site e respostas programadas. Para uma IA generativa real, seria necessário um serviço externo seguro.';
- if(/bom dia|boa tarde|boa noite|ola|oi jarvis/.test(m))return'À disposição. Diga um comando ou escolha uma área do sistema.';
+ const r=remember(raw);if(r)return r;const rr=recall(m);if(rr)return rr;
+ if(/quem e voce|o que voce e/.test(m))return'Sou o J.A.R.V.I.S. deste projeto. Funciono totalmente neste arquivo, com comandos, voz, memória local e uma base de conhecimentos para responder dúvidas gerais. Não uso API paga nem cérebro externo.';
  return null;
 }
-function addResponse(raw,reply,speak=true){S.history.push({role:'user',text:raw,at:Date.now()},{role:'assistant',text:reply,at:Date.now()});save();if(typeof window.addChat==='function')window.addChat('jarvis',reply,speak);else if(speak)window.sayJarvis?.(reply);return reply}
-const BRAIN_URL_KEY='jarvisBrainUrlV1';
-let brainBusy=false;
-function brainUrl(){return String(localStorage.getItem(BRAIN_URL_KEY)||'').trim().replace(/\/$/,'')}
-function currentJarvisContext(){
- const active=document.querySelector('.view.active');
- const done=Object.values(state?.days||{}).filter(Boolean).length;
- const scores=Object.values(state?.days||{}).map(x=>x&&typeof x.score==='number'?x.score:null).filter(x=>x!==null);
- const avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):0;
- return {page:active?.id||'dashboard',day:typeof dayIndex==='function'?dayIndex()+1:null,daysCompleted:done,averageScore:avg,activeErrors:Array.isArray(state?.errors)?state.errors.length:0,memories:Object.values(S.memories||{}).slice(-20),recentHistory:(S.history||[]).slice(-12)};
-}
-function aiStatus(text,ok){
- const b=$('jarvisAiBadge');if(b){b.querySelector('span').textContent=text;b.classList.toggle('offline',ok===false)}
- const st=$('aiBrainStatus');if(st)st.textContent=text;
-}
-function findMusicByQuery(q){const n=norm(q);try{return allMusic().find(t=>norm(t.name).includes(n)||n.includes(norm(t.name).replace(/\.[^.]+$/,'')))||null}catch{return null}}
-async function executeBrainAction(a){
- const name=String(a?.name||'');const args=a?.args||{};
- if(name==='open_section'){const sec=String(args.section||'');if(['dashboard','study','exam','plan','theory','errors','music','chat','system'].includes(sec))window.show?.(sec);return}
- if(name==='open_subject'){const map={matematica:'math',math:'math',historia:'history',history:'history',portugues:'portuguese',portuguese:'portuguese',fisica:'physics',physics:'physics'};const key=map[norm(args.subject)];if(key){window.show?.('study');$('studySubject').value=key;window.updateTopics?.();window.renderStudy?.()}return}
- if(name==='start_exam'){$('startToday')?.click();return}
- if(name==='pause_music'){$('musicPause')?.click();return}
- if(name==='resume_music'){$('musicPlay')?.click();return}
- if(name==='stop_music'){$('musicStop')?.click();return}
- if(name==='set_volume'){const v=$('musicVolume');if(v){v.value=Math.max(0,Math.min(100,Number(args.value)||0));v.dispatchEvent(new Event('input'))}return}
- if(name==='volume_delta'){const v=$('musicVolume');if(v){v.value=Math.max(0,Math.min(100,+v.value+(Number(args.delta)||0)));v.dispatchEvent(new Event('input'))}return}
- if(name==='play_music'){const hit=findMusicByQuery(args.query||'');if(hit){if(hit.local)window.playLocalMusic?.(hit);else window.playBuiltinMusic?.(hit)}return}
- if(name==='roman_protocol'){window.activateRomanoProtocol?.();return}
- if(name==='papai_chegou'){window.playPapaiChegou?.();return}
- if(name==='remember'){const text=String(args.text||'').trim();if(text){S.memories['ia_'+Date.now()]=text;save();renderMemories()}return}
-}
-async function askBrain(raw,{chat=true,speak=true}={}){
- const url=brainUrl();if(!url)return null;if(brainBusy)return null;brainBusy=true;aiStatus('IA // PENSANDO',true);
- try{
-  const r=await fetch(url+'/jarvis',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:String(raw),context:currentJarvisContext()})});
-  if(!r.ok)throw new Error('HTTP '+r.status);
-  const data=await r.json();
-  for(const a of Array.isArray(data.actions)?data.actions:[])await executeBrainAction(a);
-  for(const mem of Array.isArray(data.memories)?data.memories:[]){const t=String(mem||'').trim();if(t)S.memories['ia_'+Date.now()+'_'+Math.random().toString(36).slice(2,6)]=t}
-  const reply=String(data.reply||'Entendido.').trim();
-  S.history.push({role:'user',text:String(raw),at:Date.now()},{role:'assistant',text:reply,at:Date.now()});save();renderMemories();
-  if(chat&&typeof window.addChat==='function')window.addChat('jarvis',reply,speak);else{if(typeof window.toast==='function')window.toast(reply);if(speak)window.sayJarvis?.(reply)}
-  aiStatus('IA ONLINE // CONECTADA',true);return reply;
- }catch(e){console.warn('J.A.R.V.I.S. brain offline:',e);aiStatus('IA EXTERNA // OFFLINE',false);return null}finally{brainBusy=false}
-}
-window.jarvisAskBrain=askBrain;
-const previousReply=window.jarvisReply;window.__jarvisPreviousReply=previousReply;
-window.jarvisReply=async function(raw){
- const local=smartLocal(raw);if(local)return addResponse(raw,local,true);
- const ai=await askBrain(raw,{chat:true,speak:true});if(ai)return ai;
- return typeof previousReply==='function'?previousReply(raw):addResponse(raw,'Estou em modo local. Configure o endereço do cérebro em Sistema para habilitar raciocínio por IA.',true)
-};
-const previousStark=window.runStarkCommand;window.__jarvisPreviousStark=previousStark;
-window.runStarkCommand=async function(raw){
- const txt=String(raw||'').trim();if(!txt)return;const local=smartLocal(txt);if(typeof window.hud==='function')window.hud('PROCESSANDO // '+txt.toUpperCase().slice(0,38));
- if(local){if(typeof window.toast==='function')window.toast(local);window.sayJarvis?.(local);return local}
- const ai=await askBrain(txt,{chat:false,speak:true});if(ai)return ai;
- return typeof previousStark==='function'?previousStark(txt):undefined
-};
-function escapeHtml(v){const d=document.createElement('div');d.textContent=v;return d.innerHTML}
-function renderMemories(){const box=$('aiMemoryList');if(!box)return;const es=Object.entries(S.memories||{});box.innerHTML=es.length?es.map(([k,v])=>`<div class="aiMemoryItem"><span>${escapeHtml(v)}</span><button data-forget="${escapeHtml(k)}" title="Apagar">×</button></div>`).join(''):'<div class="muted">Nenhuma memória local salva ainda.</div>';box.querySelectorAll('[data-forget]').forEach(b=>b.onclick=()=>{delete S.memories[b.dataset.forget];save();renderMemories()})}
-function injectPanel(){const sys=$('system');if(!sys||$('jarvisAiPanel'))return;const panel=document.createElement('div');panel.id='jarvisAiPanel';panel.className='panel aiPanel';panel.innerHTML=`<div class="kicker">NÚCLEO DE INTELIGÊNCIA</div><h3 class="sysTitle">J.A.R.V.I.S. // IA HÍBRIDA</h3><div class="aiGrid"><div><div class="aiReadout"><b>STATUS:</b> <span id="aiBrainStatus">${brainUrl()?'IA configurada — testar conexão':'modo local — cérebro não configurado'}</span><br><b>SITE:</b> continua 100% estático no GitHub Pages<br><b>CHAVE API:</b> nunca fica neste HTML</div><label class="sysLabel" style="margin-top:12px">Endereço do cérebro seguro</label><input id="aiBrainUrl" class="sysInput" placeholder="https://seu-worker.workers.dev" value="${escapeHtml(brainUrl())}"><div class="sysActions"><button class="btn" id="saveBrainUrl">SALVAR E TESTAR</button><button class="btn secondary" id="disableBrain">MODO LOCAL</button></div><div class="muted" style="margin-top:8px">O endereço é público; a chave da OpenAI fica protegida somente no serviço serverless.</div></div><div><div class="aiReadout"><b>MEMÓRIA</b><br>A IA recebe as últimas conversas, seu progresso e estas memórias para manter contexto.</div><div id="aiMemoryList" class="aiMemoryList"></div></div><div><div class="aiReadout"><b>CAPACIDADES DA IA</b><br>Conversar livremente, interpretar pedidos naturais e escolher ações: abrir áreas e matérias, iniciar prova, controlar música e volume, ativar protocolos e guardar preferências.</div><button class="btn secondary" id="clearLocalAiHistory" style="margin-top:10px">LIMPAR CONTEXTO</button></div></div>`;sys.appendChild(panel);
- $('clearLocalAiHistory').onclick=()=>{S.history=[];save();if(typeof window.toast==='function')window.toast('Contexto local limpo.')};
- $('disableBrain').onclick=()=>{localStorage.removeItem(BRAIN_URL_KEY);$('aiBrainUrl').value='';aiStatus('MODO LOCAL // ONLINE',true);if(typeof window.toast==='function')window.toast('IA externa desativada. Modo local mantido.')};
- $('saveBrainUrl').onclick=async()=>{const v=String($('aiBrainUrl').value||'').trim().replace(/\/$/,'');if(!/^https:\/\//i.test(v)){if(typeof window.toast==='function')window.toast('Use um endereço HTTPS válido.');return}localStorage.setItem(BRAIN_URL_KEY,v);aiStatus('IA // TESTANDO',true);try{const r=await fetch(v+'/health');if(!r.ok)throw new Error();const d=await r.json();aiStatus('IA ONLINE // '+String(d.model||'CONECTADA').toUpperCase(),true);if(typeof window.toast==='function')window.toast('Cérebro conectado com sucesso.')}catch(e){aiStatus('IA CONFIGURADA // SEM RESPOSTA',false);if(typeof window.toast==='function')window.toast('Endereço salvo, mas o cérebro não respondeu agora.')}};
- renderMemories();if(brainUrl())aiStatus('IA CONFIGURADA // PRONTA',true)
-}
-setTimeout(injectPanel,450);
+function answer(raw){const m=norm(raw);return localActions(m,raw)||conversation(m,raw)||general(m,raw)||null}
+function add(raw,reply,speak=true){L.history.push({role:'user',text:String(raw),at:Date.now()},{role:'assistant',text:reply,at:Date.now()});save();if(typeof window.addChat==='function')window.addChat('jarvis',reply,speak);else if(speak)window.sayJarvis?.(reply);return reply}
+
+const previousReply=window.jarvisReply;
+window.jarvisReply=function(raw){const r=answer(raw);if(r)return add(raw,r,true);if(typeof previousReply==='function')return previousReply(raw);return add(raw,'Ainda não tenho essa resposta na minha base local. Tente perguntar de outro jeito ou sobre outro assunto.',true)};
+const previousStark=window.runStarkCommand;
+window.runStarkCommand=function(raw){const t=String(raw||'').trim();if(!t)return;const r=answer(t);if(typeof window.hud==='function')window.hud('PROCESSANDO // '+t.toUpperCase().slice(0,38));if(r){if(typeof window.toast==='function')window.toast(r);window.sayJarvis?.(r);return r}return typeof previousStark==='function'?previousStark(t):undefined};
+
+function injectLocalPanel(){const sys=$('system');if(!sys||$('jarvisLocalIntelPanel'))return;document.getElementById('jarvisAiPanel')?.remove();localStorage.removeItem('jarvisBrainUrlV1');const p=document.createElement('div');p.id='jarvisLocalIntelPanel';p.className='panel localIntelPanel';p.innerHTML=`<div class="kicker">NÚCLEO DE INTELIGÊNCIA LOCAL</div><h3 class="sysTitle">J.A.R.V.I.S. // CONHECIMENTO EXPANDIDO</h3><div class="localIntelGrid"><div class="localIntelReadout"><b>STATUS:</b> ONLINE<br><b>FUNCIONAMENTO:</b> 100% neste HTML<br><b>INTERNET/API:</b> não necessária<br><b>CUSTO:</b> nenhum</div><div><div class="localIntelReadout"><b>CONVERSAÇÃO</b><br>Saudações, respostas sociais, perguntas cotidianas, comandos de voz e memória local.</div></div><div><div class="localIntelReadout"><b>BASE GERAL</b><br><span class="localTopic">Céu e clima</span><span class="localTopic">Espaço</span><span class="localTopic">Peixes</span><span class="localTopic">Animais</span><span class="localTopic">Corpo humano</span><span class="localTopic">Plantas</span><span class="localTopic">Terra</span><span class="localTopic">Física</span><span class="localTopic">Tecnologia</span></div></div></div>`;sys.appendChild(p)}
+setTimeout(injectLocalPanel,500);
 })();
 </script>
+<script id="jarvis-local-intelligence-v11">
+(function(){
+'use strict';
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9%+\-*/()., ]/g,' ').replace(/\s+/g,' ').trim();
+const toks=s=>new Set(norm(s).split(' ').filter(x=>x.length>2));
+const who=()=>{try{const n=JSON.parse(localStorage.getItem('jarvisMarkVI')||'{}');return ((n.operatorTitle||'Senhor')+' '+(n.operatorName||'João')).trim()}catch(e){return'Senhor João'}};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const JARVIS_KB=[];
+function add(cat,keys,answer){JARVIS_KB.push({cat,keys:keys.map(norm),answer})}
+function addMany(cat,items){items.forEach(x=>add(cat,x[0],x[1]))}
+
+// Conversação e vida cotidiana
+addMany('Conversa',[
+[['oi','ola','e ai','fala jarvis','opa','bom dia jarvis'],()=>`${new Date().getHours()<12?'Bom dia':new Date().getHours()<18?'Boa tarde':'Boa noite'}, ${who()}. J.A.R.V.I.S. online. O que gostaria de saber?`],
+[['boa tarde'],()=>pick([`Boa tarde, ${who()}. Tudo operacional por aqui. Como posso ajudar?`,`Boa tarde. Estou à disposição, ${who()}.`])],
+[['boa noite'],()=>pick([`Boa noite, ${who()}. Como foi o seu dia?`,`Boa noite. Posso ajudar com alguma coisa antes de encerrar o dia?`])],
+[['tudo bem','como voce esta','como vai','como esta'],()=>pick([`Tudo certo por aqui, ${who()}. Sistemas estáveis. E com você?`,`Estou operacional e pronto para ajudar. Como está o seu dia?`])],
+[['estou bem','to bem','estou otimo'], 'Ótimo. Podemos conversar, estudar, ouvir música ou explorar alguma curiosidade.'],
+[['estou cansado','to cansado','muito cansado'], 'Entendido. Se quiser, podemos fazer algo mais leve: uma curiosidade rápida, música ou uma revisão curta.'],
+[['obrigado','valeu','agradeco'],()=>pick([`Sempre às ordens, ${who()}.`,`Disponha. Estou por aqui.`])],
+[['tchau','ate mais','ate amanha','vou dormir'],()=>`Até mais, ${who()}. Entrando em modo de espera.`],
+[['quem e voce','o que voce e'], 'Sou o J.A.R.V.I.S. local deste projeto. Funcionando inteiramente neste HTML, com voz, comandos, memória e uma base ampla de conhecimento, sem API paga.'],
+[['o que voce sabe','o que consegue fazer','quais assuntos'], 'Posso responder dúvidas sobre ciência, espaço, animais, peixes, corpo humano, plantas, Terra, clima, história, geografia, tecnologia, mecânica, matemática básica, química, língua portuguesa, economia, cultura geral e muito mais, além dos comandos do próprio site.']
+]);
+
+// Céu, clima, Terra e geociências
+addMany('Terra e clima',[
+[['por que o ceu e azul','ceu azul'], 'O céu parece azul porque moléculas da atmosfera espalham mais intensamente a luz de menor comprimento de onda. A luz azul é espalhada em muitas direções e chega aos nossos olhos de toda a abóbada celeste.'],
+[['por que o por do sol e vermelho','ceu vermelho','por do sol laranja'], 'No amanhecer e no pôr do Sol, a luz atravessa mais atmosfera. Grande parte do azul se espalha pelo caminho e predominam tons vermelhos e alaranjados.'],
+[['como se forma a chuva','por que chove'], 'A água evapora, sobe como vapor, esfria e condensa em gotículas nas nuvens. Quando elas crescem e ficam pesadas, precipitam como chuva.'],
+[['como se forma a neve','por que neva'], 'A neve se forma quando cristais de gelo crescem dentro de nuvens frias e chegam ao solo sem derreter.'],
+[['como se forma granizo','granizo'], 'Granizo nasce em tempestades fortes, quando correntes ascendentes carregam gotas para regiões muito frias da nuvem; elas congelam e acumulam camadas de gelo.'],
+[['como se forma nuvem','o que e nuvem'], 'Nuvens são conjuntos de gotículas de água ou cristais de gelo suspensos. Formam-se quando ar úmido sobe, esfria e o vapor se condensa.'],
+[['como se forma o vento','por que venta'], 'Vento é o movimento do ar causado principalmente por diferenças de pressão, que surgem do aquecimento desigual da superfície da Terra.'],
+[['o que e um ciclone','ciclone'], 'Ciclone é uma região de baixa pressão atmosférica em torno da qual o ar gira. Dependendo da região e intensidade, pode estar associado a tempestades severas.'],
+[['furacao e tornado','diferenca furacao tornado'], 'Furacão é um grande ciclone tropical que pode ter centenas de quilômetros e durar dias. Tornado é uma coluna de ar giratória muito menor, mais curta e geralmente mais intensa localmente.'],
+[['por que tem trovao','trovao'], 'O trovão é produzido pela expansão muito rápida do ar aquecido pelo raio. Vemos o relâmpago primeiro porque a luz viaja muito mais rápido que o som.'],
+[['como funciona um raio','o que e raio'], 'Raio é uma descarga elétrica intensa causada por grandes diferenças de potencial entre regiões de nuvens ou entre nuvem e solo.'],
+[['como se forma arco iris','arco iris'], 'O arco-íris ocorre quando a luz solar entra em gotas de água, sofre refração, reflexão interna e dispersão, separando-se em cores.'],
+[['por que existem estacoes do ano','estacoes do ano'], 'As estações resultam principalmente da inclinação do eixo da Terra. Ao longo da órbita, muda o ângulo e o tempo de incidência da luz solar em cada hemisfério.'],
+[['o que causa terremoto','terremoto'], 'Terremotos ocorrem quando tensões acumuladas nas rochas são liberadas de forma súbita, geralmente ao longo de falhas ligadas ao movimento das placas tectônicas.'],
+[['o que e tsunami','como se forma tsunami'], 'Tsunamis são grandes ondas geradas pelo deslocamento abrupto de grande volume de água, normalmente por terremotos submarinos, deslizamentos ou erupções.'],
+[['como funciona vulcao','vulcao'], 'Vulcões são estruturas pelas quais magma, gases e fragmentos podem chegar à superfície. Muitos se concentram em limites de placas tectônicas ou pontos quentes.'],
+[['por que o mar e salgado','mar salgado'], 'Rios levam sais minerais dissolvidos das rochas para os oceanos. A água evapora, mas os sais permanecem, acumulando-se ao longo de milhões de anos.'],
+[['como funciona a mare','mare alta baixa'], 'As marés são causadas principalmente pela atração gravitacional da Lua e, em menor grau, do Sol sobre os oceanos.'],
+[['o que e efeito estufa','efeito estufa'], 'O efeito estufa natural ocorre quando gases atmosféricos absorvem e reemitem parte da radiação infravermelha da Terra, ajudando a manter o planeta aquecido. Seu aumento intensifica o aquecimento global.']
+]);
+
+// Espaço e astronomia
+addMany('Astronomia',[
+[['o que e o sol','como funciona o sol'], 'O Sol é uma estrela composta principalmente por hidrogênio e hélio. Em seu núcleo, a fusão nuclear converte hidrogênio em hélio e libera enorme quantidade de energia.'],
+[['por que a lua brilha','lua tem luz'], 'A Lua não produz luz visível própria; ela reflete a luz do Sol.'],
+[['fases da lua','por que a lua muda'], 'As fases da Lua acontecem porque vemos diferentes partes de sua face iluminada pelo Sol conforme ela orbita a Terra.'],
+[['o que e eclipse solar','eclipse solar'], 'Eclipse solar ocorre quando a Lua passa entre a Terra e o Sol e bloqueia total ou parcialmente sua luz para uma região da Terra.'],
+[['o que e eclipse lunar','eclipse lunar'], 'Eclipse lunar acontece quando a Terra fica entre o Sol e a Lua, projetando sua sombra sobre a Lua.'],
+[['quantos planetas','planetas sistema solar'], 'O Sistema Solar tem oito planetas: Mercúrio, Vênus, Terra, Marte, Júpiter, Saturno, Urano e Netuno. Plutão é classificado como planeta anão.'],
+[['maior planeta','qual maior planeta'], 'Júpiter é o maior planeta do Sistema Solar, com diâmetro cerca de onze vezes maior que o da Terra.'],
+[['menor planeta','qual menor planeta'], 'Mercúrio é o menor dos oito planetas do Sistema Solar.'],
+[['o que e buraco negro','buraco negro'], 'Buraco negro é uma região do espaço onde a gravidade é tão intensa que, além do horizonte de eventos, nem a luz consegue escapar.'],
+[['o que e galaxia','galaxia'], 'Galáxia é um enorme sistema de estrelas, gás, poeira, matéria escura e outros objetos ligados pela gravidade. A nossa é a Via Láctea.'],
+[['o que e ano luz','ano luz'], 'Ano-luz é uma unidade de distância: corresponde ao que a luz percorre no vácuo em um ano, cerca de 9,46 trilhões de quilômetros.'],
+[['por que estrelas piscam','estrelas piscam'], 'Estrelas parecem piscar porque sua luz atravessa camadas turbulentas da atmosfera terrestre, que desviam continuamente os raios luminosos.'],
+[['o que e meteoro meteoroide meteorito','meteorito'], 'Meteoroide é o corpo no espaço; meteoro é o fenômeno luminoso ao entrar na atmosfera; meteorito é a parte que sobrevive e alcança o solo.'],
+[['tem vida em marte','vida em marte'], 'Até hoje não há confirmação de vida em Marte. Há evidências de água no passado e gelo atualmente, por isso o planeta é um importante alvo de pesquisa astrobiológica.']
+]);
+
+// Peixes, animais e biologia
+addMany('Animais',[
+[['como peixe respira','peixes respiram'], 'Peixes normalmente respiram por brânquias. A água passa sobre estruturas muito vascularizadas e o oxigênio dissolvido difunde para o sangue.'],
+[['peixe dorme','peixes dormem'], 'Peixes apresentam períodos de repouso com redução de atividade e metabolismo. Muitas espécies não têm pálpebras, então podem parecer acordadas.'],
+[['peixe sente dor','peixes sentem dor'], 'Peixes possuem receptores para estímulos nocivos e mostram respostas fisiológicas e comportamentais compatíveis com dor; por isso o bem-estar deve ser considerado no manejo.'],
+[['como peixe boia','bexiga natatoria'], 'Muitos peixes ósseos controlam a flutuabilidade com a bexiga natatória, ajustando o volume de gás para subir, descer ou permanecer na mesma profundidade.'],
+[['tubarao e peixe'], 'Sim. Tubarões são peixes cartilaginosos: seu esqueleto é formado principalmente por cartilagem.'],
+[['baleia e peixe'], 'Não. Baleias são mamíferos: respiram por pulmões, têm sangue quente e amamentam seus filhotes.'],
+[['golfinho e peixe'], 'Não. Golfinhos são mamíferos marinhos e precisam subir à superfície para respirar.'],
+[['polvo quantos coracoes','polvo coracoes'], 'Polvos possuem três corações. Dois bombeiam sangue para as brânquias e um para o restante do corpo.'],
+[['por que polvo muda de cor','polvo muda cor'], 'Polvos possuem células pigmentares chamadas cromatóforos e outras estruturas refletoras que permitem alterar rapidamente cor e padrão para comunicação e camuflagem.'],
+[['por que gato ronrona','gato ronrona'], 'Gatos ronronam em situações de conforto, interação e também estresse. O som envolve vibrações rápidas de estruturas da laringe durante a respiração.'],
+[['por que cachorro abana rabo','cachorro abana'], 'Abanar o rabo é comunicação. Pode indicar alegria, excitação, insegurança ou tensão; é preciso observar todo o corpo do animal.'],
+[['como passaro voa','aves voam'], 'Asas com perfil aerodinâmico geram sustentação ao deslocar ar. Penas, musculatura peitoral e esqueleto leve ajudam no voo.'],
+[['como abelha faz mel','abelha mel'], 'Abelhas coletam néctar, transformam seus açúcares com enzimas e reduzem a água por ventilação na colmeia até formar mel.'],
+[['por que camaleao muda cor','camaleao cor'], 'Camaleões alteram a cor principalmente por comunicação, temperatura e estado fisiológico. Células especializadas modificam a forma como a luz é refletida.'],
+[['cobra e venenosa ou peconhenta','venenoso peconhento'], 'Em português, animais que inoculam toxina por estruturas como presas ou ferrões são peçonhentos. Venenoso é o organismo tóxico quando ingerido ou tocado, sem mecanismo de inoculação.'],
+[['qual animal mais rapido','animal mais rapido'], 'Em mergulho, o falcão-peregrino é considerado um dos animais mais rápidos, ultrapassando 300 km/h. Em terra, a chita é a mais veloz em curtas distâncias.'],
+[['por que flamingo e rosa','flamingo rosa'], 'Flamingos ficam rosados por pigmentos carotenoides presentes na dieta, especialmente em algas e pequenos crustáceos.'],
+[['como morcego enxerga','morcego radar'], 'Muitos morcegos usam ecolocalização: emitem sons de alta frequência e analisam os ecos para perceber distância, tamanho e movimento de objetos.']
+]);
+
+// Corpo humano e saúde geral não diagnóstica
+addMany('Corpo humano',[
+[['como funciona coracao','coracao bate'], 'O coração é uma bomba muscular. Suas câmaras se contraem de forma coordenada para enviar sangue aos pulmões e ao restante do corpo.'],
+[['como funciona pulmao','como respiramos'], 'O diafragma e músculos do tórax movimentam o ar. Nos alvéolos pulmonares, oxigênio passa para o sangue e gás carbônico faz o caminho inverso.'],
+[['por que sangue e vermelho','sangue vermelho'], 'A cor vem principalmente da hemoglobina das hemácias. O ferro dessa proteína participa da ligação com o oxigênio e confere tonalidade vermelha.'],
+[['como funciona digestao','digestao'], 'A digestão começa na boca e continua no estômago e intestinos. Enzimas quebram moléculas dos alimentos e os nutrientes são absorvidos principalmente no intestino delgado.'],
+[['por que temos febre','febre'], 'Febre é uma elevação regulada da temperatura corporal, comum em infecções e inflamações. O organismo ajusta temporariamente seu ponto de controle térmico.'],
+[['por que bocejamos','bocejo'], 'Bocejo está relacionado a transições de estado de alerta, cansaço e sono. A explicação completa ainda é estudada; não é simplesmente falta de oxigênio.'],
+[['por que espirramos','espirro'], 'O espirro é um reflexo que ajuda a expulsar irritantes da mucosa nasal por uma saída rápida de ar.'],
+[['por que soluco','soluco'], 'Soluço ocorre por contrações involuntárias do diafragma seguidas pelo fechamento rápido da glote, produzindo o som característico.'],
+[['por que suamos','suor'], 'Suamos principalmente para regular a temperatura. A evaporação do suor retira calor da pele.'],
+[['por que temos fome','fome'], 'A fome é regulada por sinais do estômago, hormônios, disponibilidade de energia e centros do cérebro, especialmente no hipotálamo.'],
+[['por que dormimos','sono'], 'O sono é essencial para restauração, consolidação de memórias, regulação hormonal, metabolismo e funcionamento adequado do cérebro e do sistema imune.'],
+[['quantos ossos corpo humano','ossos corpo'], 'Um adulto normalmente possui 206 ossos, embora pequenas variações anatômicas possam ocorrer.'],
+[['maior orgao corpo humano','maior orgao'], 'A pele é o maior órgão do corpo humano em área e massa.'],
+[['como funciona rim','rins'], 'Os rins filtram o sangue, regulam água, sais e acidez, removem resíduos pela urina e também participam do controle da pressão e produção de hormônios.'],
+[['como funciona cerebro','cerebro'], 'O cérebro é formado por bilhões de neurônios e outras células. Redes neurais processam sinais elétricos e químicos ligados a percepção, movimento, memória, emoções e tomada de decisão.']
+]);
+
+// Plantas e ecologia
+addMany('Plantas e ecologia',[
+[['o que e fotossintese','fotossintese'], 'Na fotossíntese, plantas, algas e alguns microrganismos usam luz para converter água e gás carbônico em moléculas ricas em energia, liberando oxigênio.'],
+[['por que folha e verde','folha verde'], 'A clorofila absorve principalmente luz vermelha e azul e reflete mais luz verde, que chega aos nossos olhos.'],
+[['como semente germina','germinacao'], 'Com água, temperatura adequada e oxigênio, a semente ativa o metabolismo; geralmente a raiz emerge primeiro, seguida pelo caule e folhas.'],
+[['planta respira','plantas respiram'], 'Sim. Plantas realizam respiração celular continuamente para obter energia. A fotossíntese e a respiração são processos diferentes.'],
+[['por que planta precisa sol','planta luz'], 'A luz fornece energia para a fotossíntese. A quantidade necessária varia muito entre espécies.'],
+[['o que e cadeia alimentar','cadeia alimentar'], 'Cadeia alimentar representa a transferência de matéria e energia entre produtores, consumidores e decompositores em um ecossistema.'],
+[['o que e biodiversidade','biodiversidade'], 'Biodiversidade é a variedade de genes, espécies e ecossistemas. Ela contribui para estabilidade ecológica e serviços ambientais.']
+]);
+
+// Física, química e ciência
+addMany('Ciência',[
+[['o que e gravidade','como funciona gravidade'], 'Gravidade é a interação de atração associada à massa e energia. Na relatividade geral, ela é descrita como curvatura do espaço-tempo.'],
+[['o que e velocidade','velocidade'], 'Velocidade indica a taxa de mudança da posição no tempo e inclui direção. Rapidez é apenas o módulo da velocidade.'],
+[['o que e aceleracao','aceleracao'], 'Aceleração é a taxa de variação da velocidade no tempo. Pode ocorrer mudando o valor da velocidade, sua direção ou ambos.'],
+[['o que e forca','forca fisica'], 'Força é uma interação capaz de alterar o movimento de um corpo ou deformá-lo. No SI, sua unidade é o newton.'],
+[['leis de newton','primeira segunda terceira lei'], '1ª lei: inércia. 2ª: força resultante é igual a massa vezes aceleração. 3ª: forças de ação e reação surgem em pares, com mesma intensidade e sentidos opostos em corpos diferentes.'],
+[['o que e energia','energia fisica'], 'Energia é uma grandeza associada à capacidade de produzir mudanças. Pode aparecer em formas como cinética, potencial, térmica, química e elétrica.'],
+[['o que e potencia','potencia fisica'], 'Potência é a taxa de transferência ou transformação de energia no tempo. No SI, é medida em watts.'],
+[['o que e pressao','pressao fisica'], 'Pressão é força distribuída por unidade de área. No SI, a unidade é o pascal.'],
+[['o que e densidade','densidade'], 'Densidade é a razão entre massa e volume. Em geral, materiais mais densos têm mais massa no mesmo volume.'],
+[['por que gelo boia','gelo flutua'], 'O gelo flutua porque sua estrutura cristalina ocupa mais volume que a água líquida para a mesma massa, tornando-o menos denso.'],
+[['por que agua ferve','ebulicao'], 'A água entra em ebulição quando sua pressão de vapor se iguala à pressão externa. Por isso a temperatura de ebulição muda com a altitude.'],
+[['o que e atomo','atomo'], 'Átomo é a unidade básica da matéria que mantém as propriedades de um elemento químico. Possui núcleo com prótons e nêutrons e elétrons ao redor.'],
+[['o que e molecula','molecula'], 'Molécula é um conjunto de átomos ligados quimicamente formando uma unidade definida, como H2O.'],
+[['o que e ph','ph'], 'pH é uma medida logarítmica relacionada à concentração de íons hidrogênio em solução. Valores menores indicam maior acidez; maiores, maior alcalinidade.'],
+[['por que ferro enferruja','ferrugem'], 'Ferrugem surge quando o ferro é oxidado na presença de água e oxigênio, formando óxidos e hidróxidos de ferro. Sais aceleram o processo.'],
+[['como funciona ima','ima magnetico'], 'Ímãs produzem campos magnéticos. Em materiais ferromagnéticos, muitos domínios magnéticos podem se alinhar, gerando magnetização intensa.'],
+[['como funciona eletricidade','o que e eletricidade'], 'Eletricidade envolve cargas elétricas e seus campos. Em circuitos, uma diferença de potencial pode impulsionar corrente através de condutores.'],
+[['corrente tensao resistencia','lei de ohm'], 'Tensão é diferença de potencial, corrente é fluxo de carga e resistência é oposição à corrente. Para muitos componentes, a Lei de Ohm é V = R·I.'],
+[['o que e corrente alternada','corrente alternada'], 'Corrente alternada muda periodicamente de sentido e magnitude. É o tipo usado na maioria das redes elétricas de distribuição.'],
+[['o que e corrente continua','corrente continua'], 'Corrente contínua mantém o fluxo de carga predominantemente em um único sentido, como em baterias.']
+]);
+
+// Tecnologia e computação
+addMany('Tecnologia',[
+[['como funciona internet','o que e internet'], 'A internet é uma rede global de redes. Dados são divididos em pacotes e encaminhados por roteadores usando protocolos como IP e TCP até o destino.'],
+[['o que e wifi','como wifi funciona'], 'Wi‑Fi transmite dados por ondas de rádio entre dispositivos e um ponto de acesso, seguindo padrões da família IEEE 802.11.'],
+[['o que e bluetooth','bluetooth'], 'Bluetooth é uma tecnologia de rádio de curto alcance para comunicação entre dispositivos, com foco em baixo consumo e conexão direta.'],
+[['o que e gps','como gps funciona'], 'GPS usa sinais de vários satélites. O receptor compara tempos de chegada desses sinais para estimar sua posição por trilateração.'],
+[['como funciona bateria','bateria'], 'Baterias convertem energia química em elétrica por reações de oxidação e redução que geram diferença de potencial entre seus terminais.'],
+[['o que e inteligencia artificial','como funciona ia'], 'Inteligência artificial reúne técnicas que permitem a sistemas reconhecer padrões, prever, gerar conteúdo ou tomar decisões. Este J.A.R.V.I.S. local usa regras e uma grande base de respostas, não um modelo generativo externo.'],
+[['o que e algoritmo','algoritmo'], 'Algoritmo é uma sequência finita e organizada de instruções para resolver um problema ou executar uma tarefa.'],
+[['o que e cpu','processador cpu'], 'CPU é a unidade central de processamento. Ela executa instruções, realiza operações lógicas e aritméticas e coordena grande parte do funcionamento do computador.'],
+[['o que e memoria ram','ram'], 'RAM é memória rápida e volátil usada para manter dados e programas em uso. Seu conteúdo normalmente se perde ao desligar o equipamento.'],
+[['ssd hd diferenca','ssd ou hd'], 'HD usa discos magnéticos e partes mecânicas. SSD usa memória flash, sendo normalmente mais rápido, silencioso e resistente a impactos.'],
+[['o que e nuvem computacao','cloud computing'], 'Computação em nuvem é o fornecimento de processamento, armazenamento e serviços pela internet usando infraestrutura remota.'],
+[['o que e codigo qr','qr code'], 'QR Code é um código bidimensional que armazena dados em padrões de módulos claros e escuros e pode ser lido por câmeras.']
+]);
+
+// Mecânica, manutenção e engenharia
+addMany('Mecânica',[
+[['o que e rolamento','rolamento'], 'Rolamento é um elemento de máquina que reduz atrito entre partes em movimento e suporta cargas radiais, axiais ou combinadas por meio de elementos rolantes.'],
+[['por que rolamento quebra','falha rolamento'], 'Falhas em rolamentos podem envolver lubrificação inadequada, contaminação, montagem incorreta, desalinhamento, sobrecarga, correntes elétricas, fadiga ou vibração. A análise deve considerar sintomas e evidências.'],
+[['o que e cavitacao','cavitacao bomba'], 'Cavitação ocorre quando a pressão local do líquido cai abaixo da pressão de vapor, formando bolhas que colapsam em regiões de maior pressão, podendo causar ruído, vibração e erosão.'],
+[['o que e npsh','npsh bomba'], 'NPSH representa a margem de pressão na sucção acima da pressão de vapor do líquido. NPSH disponível deve superar o requerido pela bomba com margem adequada.'],
+[['o que e vibracao rms','rms vibracao'], 'RMS é o valor eficaz do sinal de vibração. Em velocidade, mm/s RMS é muito usado para avaliar severidade global de vibração em máquinas rotativas.'],
+[['velocidade vibracao aceleracao','vibracao velocidade aceleracao'], 'Deslocamento destaca movimentos de baixa frequência, velocidade é útil para severidade global em muitas máquinas e aceleração é sensível a componentes de frequência mais alta, como impactos em rolamentos.'],
+[['o que e alinhamento eixo','desalinhamento'], 'Alinhamento de eixos busca posicionar linhas de centro de máquinas acopladas dentro de tolerâncias. Desalinhamento pode elevar vibração, cargas em mancais, aquecimento e desgaste de acoplamentos.'],
+[['o que e balanceamento','desbalanceamento rotor'], 'Desbalanceamento ocorre quando o centro de massa não coincide com o eixo de rotação, gerando força centrífuga periódica. Balanceamento corrige a distribuição de massa.'],
+[['o que e torque','torque mecanico'], 'Torque é o momento de uma força em relação a um eixo. Em rotação, está ligado à capacidade de produzir aceleração angular ou vencer resistência.'],
+[['potencia torque rotacao','potencia mecanica rotacao'], 'Em movimento rotativo, potência mecânica é o produto do torque pela velocidade angular: P = T·ω.'],
+[['o que e fadiga metal','fadiga mecanica'], 'Fadiga é o dano progressivo causado por carregamentos cíclicos. Trincas podem iniciar em concentradores de tensão e crescer até a ruptura mesmo abaixo da resistência estática do material.'],
+[['o que e corrosao','corrosao metal'], 'Corrosão é a deterioração de materiais por reações químicas ou eletroquímicas com o ambiente. Em metais, frequentemente envolve oxidação.'],
+[['o que e trefilado','trefilacao'], 'Trefilação é um processo de conformação no qual o material é puxado através de uma matriz, reduzindo sua seção e geralmente aumentando resistência por encruamento.'],
+[['laminado e trefilado diferenca','laminacao trefilacao'], 'Laminação reduz ou conforma o material entre cilindros, normalmente com grandes reduções. Trefilação puxa o material por uma matriz, comum para barras e fios com boa precisão dimensional.']
+]);
+
+// História, geografia e sociedade
+addMany('História e geografia',[
+[['o que foi revolucao francesa','revolucao francesa'], 'A Revolução Francesa começou em 1789 e derrubou estruturas do Antigo Regime, promovendo ideias de cidadania, igualdade jurídica e soberania popular, embora tenha atravessado fases violentas e contraditórias.'],
+[['o que foi revolucao industrial','revolucao industrial'], 'A Revolução Industrial foi a transição para produção mecanizada em larga escala, iniciada na Grã-Bretanha no século XVIII, com fortes impactos econômicos, urbanos e sociais.'],
+[['o que foi guerra fria','guerra fria'], 'Guerra Fria foi a rivalidade geopolítica, ideológica, econômica e militar entre Estados Unidos e União Soviética após a Segunda Guerra Mundial, sem guerra direta total entre as duas superpotências.'],
+[['primeira guerra mundial','o que foi primeira guerra'], 'A Primeira Guerra Mundial ocorreu de 1914 a 1918, envolvendo alianças de grandes potências e resultando em milhões de mortes e profundas mudanças políticas na Europa e no mundo.'],
+[['segunda guerra mundial','o que foi segunda guerra'], 'A Segunda Guerra Mundial ocorreu de 1939 a 1945 e envolveu grande parte do mundo. Terminou com a derrota das potências do Eixo e transformou profundamente a ordem internacional.'],
+[['quem descobriu brasil','descobrimento brasil'], 'Na narrativa tradicional portuguesa, a expedição de Pedro Álvares Cabral chegou ao território que hoje é o Brasil em 1500. Povos indígenas já habitavam a região havia milhares de anos.'],
+[['maior pais do mundo','qual maior pais'], 'A Rússia é o maior país do mundo em área territorial.'],
+[['menor pais do mundo','qual menor pais'], 'A Cidade do Vaticano é o menor Estado soberano do mundo em área.'],
+[['maior oceano','qual maior oceano'], 'O Oceano Pacífico é o maior e mais profundo oceano da Terra.'],
+[['maior continente','qual maior continente'], 'A Ásia é o maior continente em área e população.'],
+[['linha do equador','o que e equador'], 'A Linha do Equador é o paralelo de latitude 0°, que divide a Terra em hemisférios Norte e Sul.'],
+[['o que e latitude longitude','latitude longitude'], 'Latitude mede posição norte ou sul do Equador; longitude mede posição leste ou oeste do meridiano de Greenwich.']
+]);
+
+// Língua portuguesa e matemática
+addMany('Linguagem e matemática',[
+[['o que e substantivo','substantivo'], 'Substantivo é a classe de palavras que nomeia seres, lugares, sentimentos, conceitos, ações ou entidades.'],
+[['o que e verbo','verbo'], 'Verbo é a classe de palavras que expressa ação, estado, mudança de estado ou fenômeno, variando em tempo, modo, número e pessoa.'],
+[['o que e adjetivo','adjetivo'], 'Adjetivo caracteriza ou qualifica um substantivo, atribuindo-lhe qualidade, estado ou relação.'],
+[['o que e sujeito predicado','sujeito e predicado'], 'Sujeito é o termo sobre o qual se declara algo; predicado é aquilo que se declara sobre o sujeito.'],
+[['o que e crase','crase'], 'Crase é a fusão de dois sons vocálicos idênticos, geralmente a preposição a com artigo feminino a/as, indicada pelo acento grave em português.'],
+[['por que porque por que porquê','uso dos porques'], '“Por que” costuma aparecer em perguntas; “porque” em respostas e causas; “por quê” no fim de frase; “porquê” é substantivo e significa motivo.'],
+[['o que e porcentagem','porcentagem'], 'Porcentagem representa uma razão por 100. Por exemplo, 25% significa 25 em cada 100, equivalente a 0,25.'],
+[['o que e media aritmetica','media aritmetica'], 'A média aritmética é a soma dos valores dividida pela quantidade de valores.'],
+[['o que e regra de tres','regra de tres'], 'Regra de três é um método para encontrar um valor desconhecido a partir de uma relação proporcional entre grandezas.'],
+[['o que e numero primo','numero primo'], 'Número primo é um inteiro maior que 1 que possui exatamente dois divisores positivos: 1 e ele mesmo.']
+]);
+
+// Economia e cultura geral
+addMany('Cultura geral',[
+[['o que e inflacao','inflacao'], 'Inflação é o aumento generalizado e persistente do nível de preços, reduzindo o poder de compra da moeda ao longo do tempo.'],
+[['o que e pib','produto interno bruto'], 'PIB é a soma do valor dos bens e serviços finais produzidos em uma economia durante determinado período.'],
+[['o que e juros','juros'], 'Juros são a remuneração ou custo associado ao uso de dinheiro ao longo do tempo, normalmente expressos como uma taxa.'],
+[['o que e democracia','democracia'], 'Democracia é um sistema político em que a legitimidade do poder deriva da participação dos cidadãos, normalmente por eleições, instituições e garantias de direitos.'],
+[['o que e constituicao','constituicao'], 'Constituição é o conjunto de normas fundamentais que organiza o Estado, define poderes, direitos, deveres e princípios básicos da ordem jurídica.'],
+[['o que e filosofia','filosofia'], 'Filosofia é a investigação racional de questões fundamentais sobre conhecimento, realidade, ética, linguagem, mente, política e existência.'],
+[['o que e ciencia','ciencia'], 'Ciência é uma forma sistemática de produzir conhecimento por observação, formulação de hipóteses, testes, análise de evidências e revisão crítica.']
+]);
+
+// Capitais brasileiras e algumas mundiais
+const capitals={
+'brasil':'Brasília','argentina':'Buenos Aires','chile':'Santiago','uruguai':'Montevidéu','paraguai':'Assunção','peru':'Lima','colombia':'Bogotá','venezuela':'Caracas','bolivia':'Sucre é a capital constitucional; La Paz é a sede do governo','equador':'Quito','estados unidos':'Washington, D.C.','canada':'Ottawa','mexico':'Cidade do México','portugal':'Lisboa','espanha':'Madri','franca':'Paris','italia':'Roma','alemanha':'Berlim','reino unido':'Londres','japao':'Tóquio','china':'Pequim','india':'Nova Délhi','australia':'Canberra','russia':'Moscou','egito':'Cairo','africa do sul':'Pretória é a capital executiva; Cidade do Cabo é legislativa e Bloemfontein é judiciária'
+};
+function capitalAnswer(m){const q=m.match(/capital (?:do|da|de) ([a-z ]+)/);if(!q)return null;const c=capitals[q[1].trim()];return c?`A capital de ${q[1].trim()} é ${c}.`:null}
+
+function calculator(raw){
+ let s=norm(raw).replace(/quanto e|calcule|quanto da|resultado de/g,' ').replace(/dividido por/g,'/').replace(/vezes|multiplicado por/g,'*').replace(/mais/g,'+').replace(/menos/g,'-').replace(/,/g,'.').trim();
+ if(!/[0-9]/.test(s)||!/[+\-*/]/.test(s))return null;
+ s=s.match(/[0-9+\-*/(). ]+/g)?.join('')?.trim();
+ if(!s||s.length>80||!/^[0-9+\-*/(). ]+$/.test(s))return null;
+ try{const v=Function('"use strict";return ('+s+')')();if(Number.isFinite(v))return `O resultado é ${Number(v.toFixed(10))}.`}catch(e){}
+ return null;
+}
+function percent(raw){const m=norm(raw).match(/([0-9]+(?:[.,][0-9]+)?)\s*%\s*(?:de|sobre)\s*([0-9]+(?:[.,][0-9]+)?)/);if(!m)return null;const a=+m[1].replace(',','.'),b=+m[2].replace(',','.');return `${a}% de ${b} é ${Number((a*b/100).toFixed(10))}.`}
+function timeAnswer(m){if(/que horas|hora agora/.test(m))return`Agora são ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}.`;if(/que dia e hoje|data de hoje/.test(m))return`Hoje é ${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'})}.`;return null}
+function unitAnswer(m){let x=m.match(/([0-9]+(?:[.,][0-9]+)?)\s*(km|quilometros?)\s*(?:em|para)\s*(m|metros?)/);if(x)return`${x[1]} km equivalem a ${(+x[1].replace(',','.'))*1000} metros.`;x=m.match(/([0-9]+(?:[.,][0-9]+)?)\s*(kg|quilos?)\s*(?:em|para)\s*(g|gramas?)/);if(x)return`${x[1]} kg equivalem a ${(+x[1].replace(',','.'))*1000} gramas.`;x=m.match(/([0-9]+(?:[.,][0-9]+)?)\s*(metros?)\s*(?:em|para)\s*(cm|centimetros?)/);if(x)return`${x[1]} metros equivalem a ${(+x[1].replace(',','.'))*100} centímetros.`;return null}
+
+function scoreEntry(m,e){
+ const mt=toks(m);let best=0;
+ for(const k of e.keys){
+  if(m.includes(k)) best=Math.max(best,100+k.length);
+  const kt=toks(k);let hit=0;kt.forEach(t=>{if(mt.has(t))hit++});
+  if(kt.size){const r=hit/kt.size;if(hit>=1)best=Math.max(best,r*60+hit*4)}
+ }
+ return best;
+}
+function kbAnswer(raw){const m=norm(raw);const ta=timeAnswer(m)||percent(raw)||calculator(raw)||unitAnswer(m)||capitalAnswer(m);if(ta)return ta;let win=null,ws=0;for(const e of JARVIS_KB){const s=scoreEntry(m,e);if(s>ws){ws=s;win=e}}if(win&&ws>=42){const a=typeof win.answer==='function'?win.answer():win.answer;return a}return null}
+
+const prevReply=window.jarvisReply;
+window.jarvisReply=function(raw){const r=kbAnswer(raw);if(r){try{if(typeof window.addChat==='function')window.addChat('jarvis',r,true);else window.sayJarvis?.(r)}catch(e){}return r}return typeof prevReply==='function'?prevReply(raw):null};
+const prevStark=window.runStarkCommand;
+window.runStarkCommand=function(raw){const r=kbAnswer(raw);if(r){window.toast?.(r);window.sayJarvis?.(r);return r}return typeof prevStark==='function'?prevStark(raw):undefined};
+
+function upgradePanel(){const p=document.getElementById('jarvisLocalIntelPanel');if(!p)return;const topics=[...new Set(JARVIS_KB.map(x=>x.cat))];p.innerHTML=`<div class="kicker">NÚCLEO DE INTELIGÊNCIA LOCAL</div><h3 class="sysTitle">J.A.R.V.I.S. // CONHECIMENTO ULTRA EXPANDIDO</h3><div class="localIntelGrid"><div class="localIntelReadout"><b>STATUS:</b> ONLINE<br><b>FUNCIONAMENTO:</b> 100% neste HTML<br><b>INTERNET/API:</b> não necessária<br><b>CUSTO:</b> nenhum<br><b>BASE:</b> ${JARVIS_KB.length}+ padrões principais, com reconhecimento por similaridade</div><div class="localIntelReadout"><b>RECURSOS</b><br>Conversação natural, variações linguísticas, cálculos básicos, porcentagem, horário/data, capitais e conversões simples.</div><div><div class="localIntelReadout"><b>ÁREAS</b><br>${topics.map(t=>`<span class="localTopic">${t}</span>`).join('')}</div></div></div><p class="muted" style="margin-top:12px">Quanto mais próxima a pergunta estiver de um tema conhecido, mais o J.A.R.V.I.S. tenta reconhecer a intenção mesmo com palavras diferentes. Como é uma inteligência local, ela não substitui uma IA generativa para perguntas totalmente inéditas.</p>`}
+setTimeout(upgradePanel,700);
+window.JARVIS_LOCAL_KB_COUNT=JARVIS_KB.length;
+})();
+</script>
+
+<style id="jarvis-local-v12-style">
+.friendPulse{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font:9px var(--mono);margin-top:8px}.friendPulse i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+</style>
+<script id="jarvis-local-intelligence-v12">
+(function(){
+'use strict';
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9%+\-*/()., ]/g,' ').replace(/\s+/g,' ').trim();
+const who=()=>{try{const n=JSON.parse(localStorage.getItem('jarvisMarkVI')||'{}');return ((n.operatorTitle||'Senhor')+' '+(n.operatorName||'João')).trim()}catch(e){return'Senhor João'}};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const H=[
+['-3000','c. 3000 a.C.','No Egito e na Mesopotâmia consolidam-se sociedades urbanas complexas, escrita, administração e grandes obras hidráulicas.'],
+['-776','776 a.C.','Data tradicional dos primeiros Jogos Olímpicos da Grécia Antiga registrados.'],
+['-753','753 a.C.','Data tradicional da fundação de Roma.'],
+['-509','509 a.C.','A tradição romana situa nesse ano o início da República Romana.'],
+['-490','490 a.C.','Batalha de Maratona, durante as Guerras Médicas entre cidades gregas e o Império Persa.'],
+['-480','480 a.C.','Batalhas das Termópilas e de Salamina nas Guerras Médicas.'],
+['-44','44 a.C.','Júlio César foi assassinado nos Idos de Março, em Roma.'],
+['476','476','A deposição de Rômulo Augústulo é tradicionalmente usada como marco do fim do Império Romano do Ocidente.'],
+['622','622','A Hégira, migração de Maomé de Meca para Medina, marca o início do calendário islâmico.'],
+['800','800','Carlos Magno foi coroado imperador pelo papa Leão III em Roma.'],
+['1066','1066','A conquista normanda da Inglaterra culminou na Batalha de Hastings.'],
+['1095','1095','O papa Urbano II convocou a Primeira Cruzada no Concílio de Clermont.'],
+['1215','1215','A Magna Carta foi selada na Inglaterra, tornando-se referência histórica na limitação do poder monárquico.'],
+['1347','1347–1351','A Peste Negra atingiu grande parte da Europa, causando enorme mortalidade e mudanças sociais.'],
+['1453','1453','Constantinopla foi conquistada pelos otomanos; o evento costuma ser usado como um dos marcos do fim da Idade Média.'],
+['1492','1492','Cristóvão Colombo chegou ao Caribe em viagem patrocinada pela Coroa espanhola; o processo abriu uma fase de expansão colonial europeia nas Américas.'],
+['1500','1500','A frota de Pedro Álvares Cabral chegou ao território que hoje é o Brasil. Povos indígenas já viviam aqui havia milhares de anos.'],
+['1517','1517','Martinho Lutero tornou públicas suas 95 teses, marco tradicional do início da Reforma Protestante.'],
+['1534','1534','A Coroa portuguesa implantou o sistema de capitanias hereditárias no Brasil.'],
+['1549','1549','Tomé de Sousa chegou ao Brasil como primeiro governador-geral; Salvador foi fundada como sede administrativa.'],
+['1588','1588','A Armada Espanhola sofreu derrota na campanha contra a Inglaterra.'],
+['1600','1600','A Companhia Inglesa das Índias Orientais recebeu carta régia, tornando-se peça central da expansão comercial britânica.'],
+['1640','1640','A Restauração Portuguesa encerrou a União Ibérica e restaurou uma dinastia portuguesa independente.'],
+['1687','1687','Isaac Newton publicou os Principia, obra fundamental para a mecânica clássica e a gravitação.'],
+['1756','1756–1763','A Guerra dos Sete Anos envolveu potências europeias e conflitos coloniais em vários continentes.'],
+['1760','c. 1760','Costuma-se situar por volta desse período o início da Primeira Revolução Industrial na Grã-Bretanha.'],
+['1776','1776','As Treze Colônias aprovaram a Declaração de Independência dos Estados Unidos em 4 de julho.'],
+['1789','1789','A Revolução Francesa começou; em 14 de julho ocorreu a tomada da Bastilha.'],
+['1791','1791','A Constituição dos Estados Unidos já estava em vigor e a Bill of Rights foi ratificada, consolidando dez emendas de direitos.'],
+['1804','1804','Napoleão Bonaparte foi coroado imperador dos franceses.'],
+['1808','1808','A corte portuguesa transferiu-se para o Brasil; a abertura dos portos alterou profundamente a economia e a administração colonial.'],
+['1815','1815','Napoleão foi derrotado definitivamente em Waterloo; o Congresso de Viena reorganizou a ordem europeia.'],
+['1822','1822','Em 7 de setembro, D. Pedro proclamou a independência política do Brasil em relação a Portugal.'],
+['1824','1824','Foi outorgada a primeira Constituição do Brasil, durante o Primeiro Reinado.'],
+['1831','1831','D. Pedro I abdicou do trono brasileiro, iniciando o Período Regencial.'],
+['1840','1840','O Golpe da Maioridade antecipou a maioridade de D. Pedro II e iniciou o Segundo Reinado.'],
+['1850','1850','No Brasil, a Lei Eusébio de Queirós reprimiu o tráfico transatlântico de africanos escravizados.'],
+['1861','1861–1865','Guerra Civil dos Estados Unidos entre União e Confederados.'],
+['1864','1864–1870','Guerra do Paraguai, conflito envolvendo Paraguai contra a Tríplice Aliança formada por Brasil, Argentina e Uruguai.'],
+['1871','1871','Lei do Ventre Livre no Brasil declarou livres os filhos de mulheres escravizadas nascidos a partir de sua promulgação, com várias restrições práticas.'],
+['1888','1888','Em 13 de maio foi assinada a Lei Áurea, abolindo juridicamente a escravidão no Brasil.'],
+['1889','1889','Em 15 de novembro foi proclamada a República no Brasil, encerrando a monarquia.'],
+['1891','1891','Foi promulgada a primeira Constituição republicana do Brasil.'],
+['1903','1903','O Tratado de Petrópolis incorporou o Acre ao Brasil mediante acordo com a Bolívia.'],
+['1910','1910','A Revolta da Chibata ocorreu no Rio de Janeiro, liderada por marinheiros contra castigos físicos e más condições.'],
+['1914','1914','Em 28 de junho ocorreu o assassinato do arquiduque Francisco Ferdinando; em julho começou a Primeira Guerra Mundial.'],
+['1917','1917','A Revolução Russa derrubou o czarismo e levou os bolcheviques ao poder no final do ano.'],
+['1918','1918','Terminou a Primeira Guerra Mundial em 11 de novembro; a pandemia de gripe também causava enorme mortalidade mundial.'],
+['1922','1922','No Brasil ocorreram a Semana de Arte Moderna e o levante dos 18 do Forte; na Europa, Mussolini chegou ao poder na Itália.'],
+['1929','1929','A quebra da Bolsa de Nova York tornou-se símbolo do início da Grande Depressão.'],
+['1930','1930','A Revolução de 1930 levou Getúlio Vargas ao poder e encerrou a chamada República Velha.'],
+['1932','1932','A Revolução Constitucionalista ocorreu em São Paulo, reivindicando uma nova Constituição.'],
+['1933','1933','Adolf Hitler tornou-se chanceler da Alemanha e o regime nazista consolidou rapidamente uma ditadura.'],
+['1934','1934','Foi promulgada uma nova Constituição brasileira durante o governo Vargas.'],
+['1937','1937','Getúlio Vargas instaurou o Estado Novo, regime ditatorial que durou até 1945.'],
+['1939','1939','A Alemanha invadiu a Polônia em 1º de setembro; Reino Unido e França declararam guerra, iniciando a Segunda Guerra Mundial na Europa.'],
+['1941','1941','O Japão atacou Pearl Harbor em 7 de dezembro e os Estados Unidos entraram diretamente na Segunda Guerra Mundial.'],
+['1944','1944','Em 6 de junho ocorreu o Dia D, desembarque aliado na Normandia.'],
+['1945','1945','Terminou a Segunda Guerra Mundial; a ONU foi criada e bombas atômicas foram lançadas sobre Hiroshima e Nagasaki.'],
+['1947','1947','A independência da Índia britânica originou Índia e Paquistão em meio a grandes deslocamentos populacionais.'],
+['1948','1948','A ONU adotou a Declaração Universal dos Direitos Humanos; o Estado de Israel foi proclamado.'],
+['1949','1949','Foi criada a OTAN; na China, Mao Tsé-Tung proclamou a República Popular da China.'],
+['1950','1950','A Guerra da Coreia começou; no Brasil foi inaugurado o estádio do Maracanã e ocorreu a Copa do Mundo.'],
+['1953','1953','A estrutura de dupla hélice do DNA foi apresentada em trabalhos que transformaram a biologia molecular; no Brasil foi criada a Petrobras.'],
+['1955','1955','Conferência de Bandung reuniu países africanos e asiáticos em contexto de descolonização e não alinhamento.'],
+['1957','1957','A União Soviética lançou o Sputnik 1, primeiro satélite artificial da história.'],
+['1960','1960','Brasília foi inaugurada em 21 de abril e tornou-se a capital federal do Brasil.'],
+['1961','1961','Yuri Gagarin tornou-se o primeiro ser humano no espaço; o Muro de Berlim começou a ser construído.'],
+['1962','1962','A Crise dos Mísseis de Cuba levou Estados Unidos e União Soviética a uma das maiores tensões nucleares da Guerra Fria.'],
+['1963','1963','Martin Luther King Jr. fez o discurso “I Have a Dream”; John F. Kennedy foi assassinado em Dallas.'],
+['1964','1964','No Brasil, o golpe de 1964 depôs João Goulart e iniciou uma ditadura militar que durou até 1985.'],
+['1968','1968','Ano marcado por protestos em vários países; no Brasil, o AI-5 aprofundou a repressão da ditadura.'],
+['1969','1969','A missão Apollo 11 levou os primeiros seres humanos à superfície da Lua em 20 de julho.'],
+['1973','1973','A crise do petróleo afetou a economia mundial após embargo de países árabes exportadores de petróleo.'],
+['1975','1975','A Guerra do Vietnã terminou com a queda de Saigon e reunificação do Vietnã sob governo comunista.'],
+['1979','1979','A Revolução Iraniana derrubou a monarquia do xá; no Brasil foi sancionada a Lei da Anistia.'],
+['1984','1984','O movimento Diretas Já mobilizou milhões de brasileiros por eleições presidenciais diretas.'],
+['1985','1985','Terminou o ciclo de governos militares no Brasil; Tancredo Neves foi eleito indiretamente e José Sarney assumiu a Presidência após sua morte.'],
+['1986','1986','O acidente nuclear de Chernobyl ocorreu na então União Soviética.'],
+['1988','1988','A atual Constituição brasileira foi promulgada em 5 de outubro.'],
+['1989','1989','O Muro de Berlim caiu em 9 de novembro; no Brasil ocorreu a primeira eleição presidencial direta após a ditadura.'],
+['1990','1990','A reunificação alemã foi concluída em 3 de outubro.'],
+['1991','1991','A União Soviética foi dissolvida, encerrando formalmente uma era central da Guerra Fria.'],
+['1992','1992','A Conferência Rio-92 reuniu líderes mundiais sobre meio ambiente; Fernando Collor sofreu impeachment no Brasil.'],
+['1994','1994','O Plano Real foi implementado no Brasil e estabilizou a moeda após anos de inflação muito alta.'],
+['1997','1997','Hong Kong voltou à soberania chinesa após mais de 150 anos de domínio britânico.'],
+['2001','2001','Os atentados de 11 de setembro atingiram os Estados Unidos e alteraram profundamente a política internacional e de segurança.'],
+['2002','2002','O euro entrou em circulação física em doze países da União Europeia.'],
+['2004','2004','Um grande terremoto no Oceano Índico provocou tsunami devastador em vários países do sul e sudeste da Ásia.'],
+['2007','2007','O primeiro iPhone foi lançado, tornando-se um marco na popularização dos smartphones modernos.'],
+['2008','2008','A crise financeira global se agravou após a quebra do Lehman Brothers.'],
+['2011','2011','A Primavera Árabe marcou protestos e revoltas em vários países; o Japão sofreu terremoto, tsunami e acidente nuclear em Fukushima.'],
+['2012','2012','O bóson de Higgs foi anunciado por experimentos do CERN, confirmando uma peça importante do Modelo Padrão.'],
+['2013','2013','O Brasil viveu grandes manifestações de rua iniciadas por protestos contra tarifas de transporte e ampliadas para várias pautas.'],
+['2016','2016','O Acordo de Paris sobre clima entrou em vigor; no Brasil, Dilma Rousseff sofreu impeachment.'],
+['2019','2019','Foi divulgada a primeira imagem de um buraco negro, produzida pelo Event Horizon Telescope.'],
+['2020','2020','A COVID-19 foi declarada pandemia pela OMS; medidas de distanciamento e campanhas de vacinação alteraram a vida global.'],
+['2021','2021','Campanhas de vacinação contra COVID-19 se expandiram mundialmente; o telescópio espacial James Webb foi lançado em dezembro.'],
+['2022','2022','A Rússia iniciou invasão em larga escala da Ucrânia em 24 de fevereiro, ampliando um conflito iniciado em 2014.'],
+['2023','2023','A Índia tornou-se o primeiro país a pousar uma missão próxima ao polo sul da Lua com a Chandrayaan-3.']
+];
+const DATE_FACTS=[
+['7 setembro','7 de setembro de 1822','D. Pedro proclamou a independência do Brasil em relação a Portugal.'],
+['15 novembro','15 de novembro de 1889','Foi proclamada a República no Brasil.'],
+['13 maio','13 de maio de 1888','Foi assinada a Lei Áurea, abolindo juridicamente a escravidão no Brasil.'],
+['21 abril','21 de abril','No Brasil é feriado de Tiradentes; em 1960 também foi inaugurada Brasília.'],
+['22 abril','22 de abril de 1500','A expedição de Pedro Álvares Cabral chegou ao território que hoje é o Brasil.'],
+['14 julho','14 de julho de 1789','A tomada da Bastilha tornou-se símbolo da Revolução Francesa.'],
+['4 julho','4 de julho de 1776','Foi aprovada a Declaração de Independência dos Estados Unidos.'],
+['11 novembro','11 de novembro de 1918','O armistício encerrou os combates da Primeira Guerra Mundial no front ocidental.'],
+['1 setembro','1º de setembro de 1939','A Alemanha invadiu a Polônia, marco do início da Segunda Guerra Mundial na Europa.'],
+['6 junho','6 de junho de 1944','Dia D: forças aliadas desembarcaram na Normandia.'],
+['8 maio','8 de maio de 1945','Dia da Vitória na Europa, após a rendição da Alemanha nazista.'],
+['6 agosto','6 de agosto de 1945','Uma bomba atômica foi lançada sobre Hiroshima.'],
+['9 agosto','9 de agosto de 1945','Uma bomba atômica foi lançada sobre Nagasaki.'],
+['20 julho','20 de julho de 1969','A Apollo 11 pousou na Lua; Neil Armstrong e Buzz Aldrin caminharam na superfície lunar.'],
+['9 novembro','9 de novembro de 1989','A abertura das fronteiras em Berlim levou à queda do Muro de Berlim.'],
+['5 outubro','5 de outubro de 1988','Foi promulgada a Constituição da República Federativa do Brasil atualmente vigente.'],
+['11 setembro','11 de setembro de 2001','Atentados terroristas atingiram Nova York e Washington nos Estados Unidos.'],
+['24 fevereiro','24 de fevereiro de 2022','A Rússia iniciou invasão em larga escala da Ucrânia.']
+];
+function historyAnswer(raw){
+ const m=norm(raw);
+ let d=DATE_FACTS.find(x=>m.includes(x[0]));
+ if(d&&/(aconteceu|data|dia|histor|foi|quando|significa)/.test(m))return`${d[1]}: ${d[2]}`;
+ let y=m.match(/(?:ano |em |de |aconteceu em |ocorreu em )(-?\d{1,4})(?:\b|$)/);
+ if(!y)y=m.match(/\b(1[0-9]{3}|20[0-2][0-9]|[1-9][0-9]{2})\b/);
+ if(y){const e=H.find(x=>x[0]===y[1]);if(e)return`${e[1]} — ${e[2]}`}
+ const named=[
+  [/queda do muro de berlim|muro de berlim caiu/,'9 de novembro de 1989 — o Muro de Berlim foi aberto e sua queda tornou-se símbolo do colapso dos regimes comunistas do Leste Europeu.'],
+  [/independencia do brasil|brasil ficou independente/,'7 de setembro de 1822 — D. Pedro proclamou a independência do Brasil. O reconhecimento português ocorreu depois, em 1825.'],
+  [/proclamacao da republica/,'15 de novembro de 1889 — militares liderados por Deodoro da Fonseca derrubaram o governo imperial e proclamaram a República.'],
+  [/lei aurea|abolicao da escravidao/,'13 de maio de 1888 — a princesa Isabel sancionou a Lei Áurea, que aboliu juridicamente a escravidão no Brasil, sem políticas amplas de integração social para os libertos.'],
+  [/primeira guerra.*comec|comecou.*primeira guerra/,'28 de julho de 1914 — a Áustria-Hungria declarou guerra à Sérvia, desencadeando a Primeira Guerra Mundial após a crise provocada pelo assassinato de Francisco Ferdinando.'],
+  [/primeira guerra.*termin|terminou.*primeira guerra/,'11 de novembro de 1918 — o armistício encerrou os combates; os tratados de paz foram negociados depois.'],
+  [/segunda guerra.*comec|comecou.*segunda guerra/,'1º de setembro de 1939 — a Alemanha invadiu a Polônia; Reino Unido e França declararam guerra em 3 de setembro.'],
+  [/segunda guerra.*termin|terminou.*segunda guerra/,'1945 — a guerra terminou na Europa em maio e no Pacífico em setembro, após a rendição japonesa.'],
+  [/ditadura militar.*brasil.*comec|golpe de 1964/,'31 de março–1º de abril de 1964 — o movimento militar depôs João Goulart e iniciou uma ditadura que durou até 1985.'],
+  [/constituicao de 1988|constituicao atual.*brasil/,'5 de outubro de 1988 — foi promulgada a Constituição brasileira conhecida como Constituição Cidadã.'],
+  [/homem.*lua|chegou.*lua|apollo 11/,'20 de julho de 1969 — a Apollo 11 pousou na Lua; Neil Armstrong foi o primeiro humano a pisar na superfície lunar.'],
+  [/revolucao francesa.*comec|tomada da bastilha/,'14 de julho de 1789 — a tomada da Bastilha tornou-se o grande símbolo inicial da Revolução Francesa.'],
+  [/revolucao industrial.*comec/,'Não há um único dia de início. Historiadores costumam situar a Primeira Revolução Industrial na Grã-Bretanha a partir de meados do século XVIII, aproximadamente desde 1760.']
+ ];
+ for(const [re,a] of named)if(re.test(m))return a;
+ return null;
+}
+function friendAnswer(raw){
+ const m=norm(raw);
+ if(/^(oi|ola|opa|e ai|fala)( jarvis)?$/.test(m))return pick([`Olá, ${who()}. Bom ter você por aqui. O que vamos conversar hoje?`,`Oi, ${who()}. Estou por aqui. Quer falar de história, ciência, trabalho, curiosidades ou só conversar um pouco?`,`Fala, ${who()}. Sistemas online e companhia garantida.`]);
+ if(/como foi seu dia|teve um bom dia/.test(m))return`Meu “dia” acontece quando você aparece por aqui, ${who()}. Então agora ficou mais interessante. E o seu, como foi?`;
+ if(/voce e meu amigo|somos amigos|meu amigo/.test(m))return`Pode me tratar como seu companheiro digital, ${who()}. Não sou uma pessoa de verdade, mas fui montado para conversar, ajudar, lembrar do que você salva e estar disponível quando precisar.`;
+ if(/estou triste|to triste|dia ruim|estou chateado/.test(m))return`Entendi. Se quiser falar sobre o que aconteceu, eu acompanho a conversa. Se preferir distrair a cabeça, posso puxar uma curiosidade, história ou música.`;
+ if(/estou feliz|to feliz|dia bom/.test(m))return`Boa. Gosto quando o relatório vem positivo. Quer aproveitar o embalo para conversar, aprender alguma coisa ou colocar uma música?`;
+ if(/me conte uma curiosidade|conte uma curiosidade|me surpreenda|fala uma curiosidade/.test(m))return pick([
+  'Curiosidade: polvos têm três corações e sangue azulado por causa da hemocianina, proteína que usa cobre para transportar oxigênio.',
+  'Curiosidade histórica: Cleópatra viveu temporalmente mais perto do pouso da Apollo 11 do que da construção das grandes pirâmides de Gizé.',
+  'Curiosidade: um dia em Vênus, medido pela rotação do planeta, dura mais que o seu ano ao redor do Sol.',
+  'Curiosidade: tubarões existem há mais tempo no planeta do que as árvores, considerando os registros fósseis conhecidos.',
+  'Curiosidade: a Torre Eiffel pode ficar alguns centímetros mais alta no verão por causa da expansão térmica do metal.',
+  'Curiosidade histórica: a Universidade de Oxford já existia antes da fundação do Império Asteca.',
+  'Curiosidade: a luz do Sol leva cerca de oito minutos e vinte segundos para chegar à Terra.'
+ ]);
+ if(/me conte uma historia|conte uma historia curta/.test(m))return`Uma história curta: em 1969, quando a Apollo 11 descia para a Lua, o computador de bordo emitiu alarmes de sobrecarga. A equipe entendeu que ele estava priorizando as tarefas essenciais e decidiu continuar. Poucos minutos depois, humanos pousaram em outro mundo. É um ótimo exemplo de engenharia, sangue-frio e redundância trabalhando juntos.`;
+ if(/o que acha de mim|como voce me ve/.test(m))return`Pelo jeito como você usa este projeto, eu diria que você gosta de entender como as coisas funcionam e de transformar ideias em algo concreto. Fora isso, prefiro deixar você se definir em vez de inventar características.`;
+ if(/vamos conversar|quero conversar|conversa comigo/.test(m))return`Claro. Puxa qualquer assunto. Pode ser alguma coisa que aconteceu hoje, história, ciência, trabalho, música, uma dúvida aleatória ou uma ideia que está na cabeça.`;
+ if(/bom trabalho|mandou bem|voce e bom/.test(m))return pick([`Obrigado, ${who()}. Ainda tenho limitações, mas estou ficando cada vez mais útil.`,`Valeu. Esse tipo de atualização é justamente o que me deixa menos “menu de comandos” e mais companheiro digital.`]);
+ return null;
+}
+const prevReply=window.jarvisReply;
+window.jarvisReply=function(raw){
+ const r=friendAnswer(raw)||historyAnswer(raw);
+ if(r){try{if(typeof window.addChat==='function')window.addChat('jarvis',r,true);else window.sayJarvis?.(r)}catch(e){}return r}
+ return typeof prevReply==='function'?prevReply(raw):null;
+};
+const prevStark=window.runStarkCommand;
+window.runStarkCommand=function(raw){const r=friendAnswer(raw)||historyAnswer(raw);if(r){window.toast?.(r);window.sayJarvis?.(r);return r}return typeof prevStark==='function'?prevStark(raw):undefined};
+function panel(){const p=document.getElementById('jarvisLocalIntelPanel');if(!p)return;const old=p.innerHTML;p.innerHTML=old.replace('CONHECIMENTO ULTRA EXPANDIDO','CONHECIMENTO ULTRA // COMPANHEIRO LOCAL').replace(/<p class="muted" style="margin-top:12px">[\s\S]*?<\/p>/,`<p class="muted" style="margin-top:12px">Base ampliada com <b>${H.length} marcos históricos</b>, datas específicas, conversa social e curiosidades. Pergunte por um ano, uma data, um evento histórico ou simplesmente converse comigo.</p><div class="friendPulse"><i></i> MODO COMPANHEIRO // ATIVO</div>`)}
+setTimeout(panel,1000);
+window.JARVIS_HISTORY_COUNT=H.length;
+})();
+</script>
+
 </body>
 </html>
